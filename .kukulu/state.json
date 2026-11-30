@@ -24,5 +24,6 @@
     "slug": "cleanlz4-0-2-1",
     "dir": "docs/flights/cleanlz4-0-2-1",
     "at": "2026-11-30T15:49:52.943Z"
-  }
+  },
+  "breaking": false
 }
