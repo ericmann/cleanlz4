@@ -9,7 +9,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P0-02 Confirm make check and the offline fuzz build
 - [x] P0-03 Regenerate the corpus, record the baseline conformance run and lock down
 - [x] P0-04 Phase 0 end: push and record the manual check
-- [ ] P1-01 The results writer never overwrites
+- [~] P1-01 The results writer never overwrites
 - [ ] P1-02 A strict corpus-manifest check
 - [ ] P1-03 Kill the zero-offset mutant by assertion
 - [ ] P1-04 Measure test.hang_seconds and decide

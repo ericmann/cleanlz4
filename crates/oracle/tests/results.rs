@@ -193,3 +193,62 @@ fn evidence_results_table_names_every_result_file() {
         );
     }
 }
+
+fn scratch_dir(tag: &str) -> std::path::PathBuf {
+    std::env::temp_dir().join(format!("cleanlz4-results-{}-{tag}", std::process::id()))
+}
+
+fn malformed(task: &str) -> MalformedResult {
+    MalformedResult {
+        task: task.into(),
+        total: 1,
+        matched_expected_error: 1,
+        panics: 0,
+    }
+}
+
+#[test]
+fn results_writer_refuses_an_existing_file_and_keeps_its_bytes() {
+    let dir = scratch_dir("keep");
+    let first = oracle::results::write_result_in(&dir, "malformed-scratch.json", &malformed("a"))
+        .expect("first write");
+    let before = std::fs::read(&first).expect("read");
+    let second = oracle::results::write_result_in(&dir, "malformed-scratch.json", &malformed("b"));
+    assert!(second.is_err());
+    assert_eq!(std::fs::read(&first).expect("read"), before);
+    oracle::results::write_result_in(&dir, "malformed-scratch2.json", &malformed("b"))
+        .expect("a second name succeeds");
+    std::fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+#[test]
+fn results_writer_error_names_the_path() {
+    let dir = scratch_dir("path");
+    oracle::results::write_result_in(&dir, "malformed-scratch.json", &malformed("a"))
+        .expect("first write");
+    let err = oracle::results::write_result_in(&dir, "malformed-scratch.json", &malformed("b"))
+        .expect_err("refused");
+    assert!(err.contains(&dir.join("malformed-scratch.json").display().to_string()));
+    assert!(err.contains("already exists"), "{err}");
+    std::fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+#[test]
+fn write_result_refuses_a_name_that_exists_in_the_results_directory() {
+    let err = oracle::results::write_result("divergences", &malformed("a")).expect_err("refused");
+    assert!(err.contains("already exists"), "{err}");
+    assert!(err.contains(&results_dir().join("divergences").display().to_string()));
+}
+
+#[test]
+fn results_writer_writes_pretty_json_with_a_trailing_newline() {
+    let dir = scratch_dir("pretty");
+    let value = malformed("a");
+    let path =
+        oracle::results::write_result_in(&dir, "malformed-scratch.json", &value).expect("write");
+    let text = std::fs::read_to_string(&path).expect("read");
+    assert!(text.ends_with('\n'));
+    let back: MalformedResult = serde_json::from_str(&text).expect("parse");
+    assert_eq!(back, value);
+    std::fs::remove_dir_all(&dir).expect("cleanup");
+}

@@ -1,10 +1,12 @@
 //! Result files under `testdata/results/` (SPEC section 5.4). Each is written by
-//! the binary that ran the work; the keys are exactly SPEC's.
+//! the binary that ran the work; the keys are exactly SPEC's. A result file is
+//! never overwritten: the writer creates it and refuses an existing name.
 
 use crate::config::repo_root;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::io::Write;
+use std::path::{Path, PathBuf};
 
 pub const CAT_BLOCK: &str = "block";
 pub const CAT_FRAME_INDEPENDENT: &str = "frame-independent";
@@ -99,12 +101,37 @@ pub fn results_dir() -> PathBuf {
 }
 
 /// Write `value` pretty-printed with a trailing newline to `testdata/results/<file_name>`.
+/// An existing file is never overwritten (SPEC section 5.4).
 pub fn write_result<T: Serialize>(file_name: &str, value: &T) -> Result<PathBuf, String> {
+    write_result_in(&results_dir(), file_name, value)
+}
+
+/// Create `dir/<file_name>` and write `value` to it. The open is one atomic
+/// `create_new` step; an existing path is an error and its bytes are left as they were.
+pub fn write_result_in<T: Serialize>(
+    dir: &Path,
+    file_name: &str,
+    value: &T,
+) -> Result<PathBuf, String> {
     let mut text = serde_json::to_string_pretty(value).map_err(|e| e.to_string())?;
     text.push('\n');
-    let dir = results_dir();
-    std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     let path = dir.join(file_name);
-    std::fs::write(&path, text).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&path)
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::AlreadyExists {
+                format!(
+                    "{}: result file already exists; not overwritten",
+                    path.display()
+                )
+            } else {
+                format!("{}: {e}", path.display())
+            }
+        })?;
+    file.write_all(text.as_bytes())
+        .map_err(|e| format!("{}: {e}", path.display()))?;
     Ok(path)
 }
