@@ -9,7 +9,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P0-02 Confirm make check and the offline fuzz build
 - [x] P0-03 Regenerate the corpus, record the baseline conformance run and lock down
 - [x] P0-04 Phase 0 end: push and record the manual check
-- [~] P1-01 The results writer never overwrites
+- [x] P1-01 The results writer never overwrites
 - [ ] P1-02 A strict corpus-manifest check
 - [ ] P1-03 Kill the zero-offset mutant by assertion
 - [ ] P1-04 Measure test.hang_seconds and decide
@@ -43,3 +43,7 @@ make corpus: MANIFEST.json unchanged (git diff rc 0). conformance 0.2.1-P0-03: 2
 
 Push: attempted, failed in sandbox (cannot run ssh); kukulu_run_finish pushes at the end. Tree unchanged since the green kukulu_verify of P0-03.
 Manual check: NOT VERIFIED (human): testdata/results/conformance-0.2.1-P0-03.json matches 0.2.0's conformance-P2-01.json in corpus_sha256, total, passed and every category; the log entries of P0-01 and P0-02 show both corpora matching testdata/MANIFEST.json, the lz4 program at v1.9.4, the binding at 1.11.1+lz4-1.10.0, the decoder identical to tag v0.2.0, make check green and the fuzz build succeeding offline; kukulu_status reports cleanroom.lockdown true
+
+### P1-01 — 1ec6ee9
+
+Added write_result_in (create_new, AlreadyExists -> "<path>: result file already exists; not overwritten"); write_result delegates. 4 new tests in crates/oracle/tests/results.rs. Mutant (create(true).truncate(true)): 3 failed - results_writer_error_names_the_path, results_writer_refuses_an_existing_file_and_keeps_its_bytes (assertion failed: second.is_err()), write_result_refuses_a_name_that_exists_in_the_results_directory; undo proven (create_new count 1, truncate 0, results dir clean). Mutant applied with sed rather than Edit (same effect). make malformed TASK=0.2.1-P1-01: "144 of 144 matched, 0 panics", sha256 28c3b8dd...a571. Second run: "malformed: .../testdata/results/malformed-0.2.1-P1-01.json: result file already exists; not overwritten", make Error 1, same hash. EVIDENCE list + row, DESIGN decision added. verify green incl. fuzz build.
