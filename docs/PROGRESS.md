@@ -13,7 +13,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P1-02 A strict corpus-manifest check
 - [x] P1-03 Kill the zero-offset mutant by assertion
 - [x] P1-04 Measure test.hang_seconds and decide
-- [ ] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
+- [x] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
 - [ ] P1-06 Phase 1 end: push and record the manual check
 - [ ] P2-01 The full conformance run
 - [ ] P2-02 The full malformed run
@@ -59,3 +59,7 @@ Added test.hang_seconds=10 (⚠️ ASSUMPTION, untuned until P1-04) to config.js
 ### P1-04 — 7ead347
 
 Healthy alone: 200 runs, 0 did-not-return, max 4 us. Healthy under suite load (suite exit 0): 14,246 runs, 0 did-not-return, max 36 us. H=36 us. Mutant at 2/10/30: 2 s / 10 s / 30 s, each exit 101 with "did not return within <v> s (test.hang_seconds)". Decision: keep 10 (config unchanged). Undo proven (git diff rc 0, config diff empty, 3 block tests pass). DESIGN table + decision text updated (ASSUMPTION marker replaced). Config value set with sed rather than Edit (same effect). verify green.
+
+### P1-05 — 979cd21
+
+Rows agree. CLAUDE.md:33 "| `crates/cleanlz4/src/xxh32.rs` | XXH32, one-shot and streaming | `core`, `std` |"; docs/SPEC.md:114 identical. Verify command ran before writing: last line "verify-attestation: PASS", rc 0. README Attestation paragraph added after existing text; EVIDENCE item 4 extended. docs.rs has 2 tests. verify green.
