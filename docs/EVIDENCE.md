@@ -207,7 +207,7 @@ SPEC section 1, "Done means" (SPEC 0.3):
    triage`, and its "0.2.0 re-verification (P2-08)" says none were found.
 4. **`kukulu_similarity` has produced `docs/SIMILARITY.md` with the
    same-language controls, and `kukulu_attest` has produced a bundle that
-   passes `verify.mjs`: owed to the summarize stage.**
+   passes `verify.mjs`: owed to the summarize stage.** 0.1.0's bundle is archived at `docs/flights/cleanlz4/attestation/` and 0.2.0's at `docs/flights/cleanlz4-0-2-0/attestation/`.
 5. **`CHANGELOG.md` has a numbered entry for the release and the crate versions
    match it: met.** `CHANGELOG.md` has `## [0.2.0]`, both crates are `0.2.0`
    (P3-01), and `crates/oracle/tests/release.rs` holds it.

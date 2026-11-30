@@ -54,6 +54,16 @@ git clone --depth 1 https://github.com/ericmann/cleanlz4 && node cleanlz4/attest
 
 The last line it prints is `verify-attestation: PASS`, and it exits 0.
 
+Every flight's bundle is archived with the flight at
+`docs/flights/<slug>/attestation/`: `docs/flights/cleanlz4/attestation/` for
+0.1.0 and `docs/flights/cleanlz4-0-2-0/attestation/` for 0.2.0.
+`attestation/cleanlz4-0-2-0/` is a published copy of the 0.2.0 bundle. From a
+checkout, this verifies the archived 0.2.0 bundle:
+
+```text
+node docs/flights/cleanlz4-0-2-0/attestation/verify.mjs docs/flights/cleanlz4-0-2-0/attestation --key sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75
+```
+
 ## Commands
 
 - fmt: `cargo fmt --all -- --check`
