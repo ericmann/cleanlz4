@@ -1,0 +1,50 @@
+04606508b1569c1782f978aec99a9ca71077aa4dGchore: similarity scoredsummarize-
+1ad5ca8d7bd24726b8a0ec726d16f95de6536ddfGchore: build summarysummarize-
+3417d7cbeb3749a753735dffc657449d1745446dGchore: stage summarizecontroller-
+2ff14c17c90b6a37e82081bb0f718ca2084fd211Greview: round 2 approvedreview-
+6f0ad3595a500c38692a1f11871399a222f311a4Gchore: stage reviewcontroller-
+1a453e532eef3e9e41a949c80bd494c1faefe009Gchore: round 1 implementedfix-
+a9320b8f5466fef8c3198a02fec64d9462fbef5cGchore: handoff for reviewfix-
+0cbd914816096106e44ddd412fd5662eb7a2c935Gprogress: R1-01 donefixR1-01
+0b45afa527232865908849aa48034f434a6230eaNR1-01: Pin the results writer's refusal message and its other-error branchfixR1-01
+58920c22903adb3678ba4a719bccdc3784cdfa6fGchore: start review-fix round 1fix-
+b801a392555538afee15359e5ad8bc38795f6b32Gchore: stage implementcontroller-
+1c19dfa8769a70a5ce7d6692ffd8de345f0aa412Greview: round 1review-
+3565921d45d5415fe15e6ce0f30033ce6f99a96fGchore: stage reviewcontroller-
+37b6b51a1a998627a1e8c40898f0f3ac3836a617Gchore: round 0 implementedimplement-
+e799bb6d75a49becf15dc65cae8f58ef026c5642Gchore: handoff for reviewimplement-
+292682d593422032e2efdbbb822d35e48594bf56Gprogress: P3-03 doneimplementP3-03
+fd7c8ae901a2a1ff73f91cabe04a35b13b05879aNP3-03: Phase 3 end: push and record the manual check
+cec883e3b337fdd07ae0b3ae9ed0d1fe9a76381cGprogress: P3-02 doneimplementP3-02
+27bd4d75eaabf005cebcd839e9cc50d78d044012NP3-02: Refresh EVIDENCE.md and README.md
+b7f14c022e2909bbf5bf99752ed4edc5153c623bGprogress: P3-01 doneimplementP3-01
+f9c6ccbffd56aabf1f59c5ac9c9f3b55ae5aeb40NP3-01: The CHANGELOG entry for 0.2.1 and the crate versions
+77406a174cbec7354d6d9e90b1e9d9822899a895Gprogress: P2-04 doneimplementP2-04
+0046b8d785173e8333e621d93451637746f3a3bcNP2-04: Phase 2 end: push and record the manual check
+f21899fdc1a2de9a6adfffde6652ab619dfac166Gprogress: P2-03 doneimplementP2-03
+b03ba9c7a5e054aa3d0095dcf80cba98e34c015aNP2-03: The fuzz smoke run
+df285ce9bc9edd1162038336b75f0fdff17855daGprogress: P2-02 doneimplementP2-02
+c8fc7bfcc161fe2555606bf6de4c3ccafc7382ddNP2-02: The full malformed run
+5214c70ecf464aa9755bd0f4a3776492206d5e30Gprogress: P2-01 doneimplementP2-01
+0594677f60b1c72da6fc11fad602b8f1bb71377eNP2-01: The full conformance run
+71022dc16449a41f8feac191b823bd8d57931b93Gprogress: P1-06 doneimplementP1-06
+16b7fc15c2b24343cca242067004eb442d9955e0NP1-06: Phase 1 end: push and record the manual check
+972d9284e556631918e20e9f2010bf9ab436dec2Gprogress: P1-05 doneimplementP1-05
+979cd21eebbeec4f46aecc6dd75c96cb8a20e7c9NP1-05: Docs agree with the code: the xxh32 row and the archived bundle path
+1383b1229e04e48d4531088a759fc23681390c44Gprogress: P1-04 doneimplementP1-04
+7ead347e0bbcdc757a7696ac719ab4aa00c14109NP1-04: Measure test.hang_seconds and decide
+177138f3feb870be54bcb7ecdcbdd1fd1d540e9dGprogress: P1-03 doneimplementP1-03
+50feef4127188bd708543d60cebe9476b87034b2NP1-03: Kill the zero-offset mutant by assertion
+54fbecaff448b8cf09f848a84964fb43bdb2621aGprogress: P1-02 doneimplementP1-02
+dad49a7f158f1ef8f521dea3fe4ab918d70d66f0NP1-02: A strict corpus-manifest check
+1a3c07c4651080706b41f3f18d1e913cce89e94bGprogress: P1-01 doneimplementP1-01
+1ec6ee9a27b2b04c198dc05f356c434934130194NP1-01: The results writer never overwrites
+9e16079e838eb0d3a72c628e91aaca561769686fGprogress: P0-04 doneimplementP0-04
+8a4b646a684e211055cac2675c046fd136cc23deNP0-04: Phase 0 end: push and record the manual check
+0d6bc2d18593611e7ca23a94b18ef43a0be9a03dGprogress: P0-03 doneimplementP0-03
+99350b67b009bd797fd0f2566b9bc484ea13c4b2NP0-03: Regenerate the corpus, record the baseline conformance run and lock down
+5f2a5a4f5ae8e2a4f0f1de7cf69ff64a10646253Gprogress: P0-02 doneimplementP0-02
+1e8f2273513e9495dc0325a2da4808b5abdb719aNP0-02: Confirm make check and the offline fuzz build
+117cc887cf61ee600f73f494cab6901073d916fdGprogress: P0-01 doneimplementP0-01
+0954bc6604b7531d2c20e8bd4a6fbd2b9a658360NP0-01: Confirm the corpora, the tool versions and the 0.2.0 decoder
+8cae4636e65536c064104f0211000383b95ac968Gchore: start implementation runimplement-
