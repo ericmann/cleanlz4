@@ -12,7 +12,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P1-01 The results writer never overwrites
 - [x] P1-02 A strict corpus-manifest check
 - [x] P1-03 Kill the zero-offset mutant by assertion
-- [ ] P1-04 Measure test.hang_seconds and decide
+- [x] P1-04 Measure test.hang_seconds and decide
 - [ ] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
 - [ ] P1-06 Phase 1 end: push and record the manual check
 - [ ] P2-01 The full conformance run
@@ -55,3 +55,7 @@ verify_corpora helper; lenient test unchanged in name, strict #[ignore] test add
 ### P1-03 — 50feef4
 
 Added test.hang_seconds=10 (⚠️ ASSUMPTION, untuned until P1-04) to config.json, TestConfig in oracle config.rs, tests in config.rs/design.rs, crates/cleanlz4/tests/block.rs (3 tests, thread + recv_timeout). Interpretation: config.json changed per task despite flight note 4. Mutant (offset==0 check deleted via Edit): offset_zero_in_the_first_match_is_the_zero_offset_error FAILED "decompress_block did not return within 10 s (test.hang_seconds)", other two passed, run took 11 s and returned by itself. Undo proven: git diff --exit-code -- crates/cleanlz4/src/ rc 0. Healthy run: "decode returned in 0 us" (both decoding tests). verify green incl. fuzz build.
+
+### P1-04 — 7ead347
+
+Healthy alone: 200 runs, 0 did-not-return, max 4 us. Healthy under suite load (suite exit 0): 14,246 runs, 0 did-not-return, max 36 us. H=36 us. Mutant at 2/10/30: 2 s / 10 s / 30 s, each exit 101 with "did not return within <v> s (test.hang_seconds)". Decision: keep 10 (config unchanged). Undo proven (git diff rc 0, config diff empty, 3 block tests pass). DESIGN table + decision text updated (ASSUMPTION marker replaced). Config value set with sed rather than Edit (same effect). verify green.
