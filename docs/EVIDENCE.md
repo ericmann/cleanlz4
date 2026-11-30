@@ -16,6 +16,7 @@ testdata/results/bench-P1-07.json
 testdata/results/bench-P2-09.json
 testdata/results/bench-P4-10.json
 testdata/results/bench-P4-11.json
+testdata/results/conformance-0.2.1-P0-03.json
 testdata/results/conformance-P0-03.json
 testdata/results/conformance-P1-12.json
 testdata/results/conformance-P2-01.json
@@ -167,6 +168,7 @@ The `Flight` column says which flight produced a file. The 0.1.0 rows keep that 
 | 0.2.0 | `testdata/results/fuzz-diff_roundtrip-P2-06.json` | target `diff_roundtrip`, 3,601 s, 61,410 runs, 0 crashes, 0 divergences, 437 corpus entries, seed 1 |
 | 0.2.0 | `testdata/results/fuzz-diff_accept-P2-07.json` | target `diff_accept`, 3,601 s, 14,818,411 runs, 0 crashes, 0 divergences, 738 corpus entries, seed 1 |
 | 0.2.0 | `testdata/results/bench-P2-09.json` | 23 corpus files, 0.2.0 code; cleanlz4 410.9 to 2,275 MB/s (aggregate 559.6), oracle 185.8 to 1,983.4 MB/s; no target |
+| 0.2.1 | `testdata/results/conformance-0.2.1-P0-03.json` | 2349 of 2349 passed across all ten categories (baseline of the 0.2.1 flight); `corpus_sha256` fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05 |
 
 The 0.1.0 fuzz results are one hour per target (`fuzz.seconds_per_target`): `no_panic_block`, `no_panic_frame`, `no_panic_stream`, `diff_roundtrip` and `diff_accept` (P4-04 to P4-08), plus the `diff_accept` re-run after triage (P4-09). `docs/DESIGN.md` `## Divergence triage` has the 100 divergences of P4-08, all one end-of-block case resolved as the `end-of-block-room` normalization. The 0.2.0 fuzz results repeat the five targets on the 0.2.0 code (P2-03 to P2-07) with 0 crashes and 0 divergences; no `fuzz-*-P2-08` re-run was needed, because nothing was left to triage (`docs/DESIGN.md` `## Divergence triage`, "0.2.0 re-verification (P2-08)").
 
