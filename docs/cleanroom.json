@@ -133,5 +133,9 @@
   },
   "protected": [
     "docs/spec/"
-  ]
+  ],
+  "enforcement": "container+proxy",
+  "sandbox": {
+    "image": "kukulu-sandbox-rust@sha256:ec34945905d1ce8704a5f44882a3eeb74a1cc1d31cf41226c8af09692929204f"
+  }  
 }
