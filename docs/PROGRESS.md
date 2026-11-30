@@ -15,7 +15,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P1-04 Measure test.hang_seconds and decide
 - [x] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
 - [x] P1-06 Phase 1 end: push and record the manual check
-- [ ] P2-01 The full conformance run
+- [~] P2-01 The full conformance run
 - [ ] P2-02 The full malformed run
 - [ ] P2-03 The fuzz smoke run
 - [ ] P2-04 Phase 2 end: push and record the manual check

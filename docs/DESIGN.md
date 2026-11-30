@@ -344,3 +344,20 @@ The key stays at its default. Before R1-02 the excess was 16,777,206 bytes at th
 | mutant at 30 | 1 | n/a | 30 s | yes |
 
 H, the largest healthy time over both steps, is 36 us, far under the 1,000,000 us (a tenth of the limit) of the criterion, no healthy run printed `did not return`, and the mutant at 10 failed by the `did not return` assertion in 10 s (limit 15 s), so `test.hang_seconds` stays at 10. A value of 2 would also have passed every healthy run and saved 8 s per mutant run; 2 is never chosen, because SPEC's default of 10 is the floor.
+
+### Full conformance run, 0.2.1 (0.2.1 P2-01)
+
+`testdata/results/conformance-0.2.1-P2-01.json`: 2349 of 2349 passed, `corpus_sha256` fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05, equal to 0.2.0's run in every category.
+
+| Category | Total | Passed |
+|---|---|---|
+| block | 156 | 156 |
+| frame-independent | 45 | 45 |
+| frame-linked | 53 | 53 |
+| checksums | 301 | 301 |
+| content-size | 401 | 401 |
+| dictionary | 72 | 72 |
+| skippable | 21 | 21 |
+| legacy | 14 | 14 |
+| concatenated | 6 | 6 |
+| synthetic | 1280 | 1280 |
