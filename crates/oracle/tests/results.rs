@@ -234,6 +234,38 @@ fn results_writer_error_names_the_path() {
 }
 
 #[test]
+fn results_writer_refusal_text_is_exact() {
+    let dir = scratch_dir("exact");
+    oracle::results::write_result_in(&dir, "malformed-scratch.json", &malformed("a"))
+        .expect("first write");
+    let err = oracle::results::write_result_in(&dir, "malformed-scratch.json", &malformed("b"))
+        .expect_err("refused");
+    assert_eq!(
+        err,
+        format!(
+            "{}: result file already exists; not overwritten",
+            dir.join("malformed-scratch.json").display()
+        )
+    );
+    std::fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+#[test]
+fn results_writer_reports_other_open_failures_as_io_errors() {
+    let dir = scratch_dir("other");
+    std::fs::create_dir_all(&dir).expect("mkdir");
+    std::fs::write(dir.join("plain"), b"x").expect("plain file");
+    let err = oracle::results::write_result_in(&dir, "plain/x.json", &malformed("a"))
+        .expect_err("refused");
+    assert!(
+        err.starts_with(&format!("{}: ", dir.join("plain/x.json").display())),
+        "{err}"
+    );
+    assert!(!err.contains("already exists"), "{err}");
+    std::fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+#[test]
 fn write_result_refuses_a_name_that_exists_in_the_results_directory() {
     let err = oracle::results::write_result("divergences", &malformed("a")).expect_err("refused");
     assert!(err.contains("already exists"), "{err}");
