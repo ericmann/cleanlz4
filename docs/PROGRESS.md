@@ -14,7 +14,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P1-03 Kill the zero-offset mutant by assertion
 - [x] P1-04 Measure test.hang_seconds and decide
 - [x] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
-- [ ] P1-06 Phase 1 end: push and record the manual check
+- [x] P1-06 Phase 1 end: push and record the manual check
 - [ ] P2-01 The full conformance run
 - [ ] P2-02 The full malformed run
 - [ ] P2-03 The fuzz smoke run
@@ -63,3 +63,8 @@ Healthy alone: 200 runs, 0 did-not-return, max 4 us. Healthy under suite load (s
 ### P1-05 — 979cd21
 
 Rows agree. CLAUDE.md:33 "| `crates/cleanlz4/src/xxh32.rs` | XXH32, one-shot and streaming | `core`, `std` |"; docs/SPEC.md:114 identical. Verify command ran before writing: last line "verify-attestation: PASS", rc 0. README Attestation paragraph added after existing text; EVIDENCE item 4 extended. docs.rs has 2 tests. verify green.
+
+### P1-06 — 16b7fc1
+
+Push: skipped in sandbox (ssh unavailable); kukulu_run_finish pushes. Verify green at P1-05, tree unchanged.
+Manual check: NOT VERIFIED (human): read the three new tests, results_writer_refuses_an_existing_file_and_keeps_its_bytes in crates/oracle/tests/results.rs, corpus_files_on_disk_match_manifest_strict in crates/oracle/tests/manifest.rs and offset_zero_in_the_first_match_is_the_zero_offset_error in crates/cleanlz4/tests/block.rs; confirm from P1-03's log entry, which quotes the failure line, that the zero-offset test failed by assertion and not by hanging when the mutant was applied; read DESIGN.md Measurements, test.hang_seconds (0.2.1 P1-04), and confirm the decision follows its table
