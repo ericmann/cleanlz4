@@ -46,3 +46,8 @@ None.
 ## For a reviewer
 
 Read `git diff main --stat`: the changes are in `crates/oracle/` (writer, config struct, tests), one new test file in `crates/cleanlz4/tests/`, docs, result files, the version bump (P3-01, only four lockfile lines) and `testdata/config.json` (one new key).
+
+## Round 1
+
+- R1-01 (done): added `results_writer_refusal_text_is_exact` and `results_writer_reports_other_open_failures_as_io_errors` to `crates/oracle/tests/results.rs`. Both review mutants (A: refusal text reordered, B: `!= NotFound`) now fail a test; each was undone and `git diff --exit-code -- crates/oracle/src/results.rs` was clean. No code changed; `kukulu_verify` green.
+- Blocked or skipped: none. Interpretation choices: none.
