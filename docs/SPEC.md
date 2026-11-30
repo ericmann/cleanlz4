@@ -16,6 +16,7 @@ Version: 0.4 Status: draft for owner review. Drives the **0.2.1 flight**, on top
   - a re-verification without hour-long fuzz runs, since no decoder code changes;
   - the `0.2.1` changelog entry.
 - **§9** resolves Q4 from the 0.2.0 run.
+- **§7 (2026-11-29):** the guard command names the plugin through `KUKULU_PLUGIN_ROOT`, not a versioned cache path, because the sandbox mounts only the running plugin. The flight's self-test runs from the installed plugin, 0.9.1.
 - **Policies:** this flight's `docs/kukulu.json` sets `"policies": { "finalize": "draft" }`, so the summarize stage leaves the PR a draft for the owner's checks and never asks for auto-merge.
 
 **Changes in 0.3 (2026-11-10):** this version scopes the second flight, a hardening release. It builds on 0.1.0 and does not rebuild it.
@@ -332,7 +333,7 @@ If the binding crate lacks one of these, the task blocks and names it. It never 
 - lint: `cargo clippy --workspace --all-targets -- -D warnings`
 - test: `cargo test --workspace`
 - test one: `cargo test --workspace {filter}`
-- guard: `node /home/ericmann/.claude/plugins/cache/displacetech/kukulu/0.8.0/scripts/cleanroom-guard.mjs --self-test docs/cleanroom.json`
+- guard: `node "$KUKULU_PLUGIN_ROOT/scripts/cleanroom-guard.mjs" --self-test docs/cleanroom.json`. Kūkulu sets `KUKULU_PLUGIN_ROOT` for every check it runs; `make check` falls back to the plugin in the cache when the variable is unset
 - deps: a script that fails if `crates/cleanlz4/Cargo.toml` has a non-empty `[dependencies]` or any `unsafe` token appears under `crates/cleanlz4/`
 - fuzz: `make fuzz-run TARGET=<target> TASK=<id>`. This runs `cargo +nightly fuzz run <target>` with `-max_total_time` from `fuzz.seconds_per_target`, plus the runner's own `-seed` (from `fuzz.seed`), `-print_final_stats=1`, a corpus directory and the results writer. `make fuzz-smoke` runs every target for `fuzz.smoke_seconds`.
 - data: `make corpus`, `make conformance TASK=<id> CATEGORIES=<list|all>`, `make conformance-check`, `make malformed TASK=<id>`, `make bench TASK=<id>`
