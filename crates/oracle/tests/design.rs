@@ -19,3 +19,11 @@ fn design_report_cites_each_phase_1_section() {
         );
     }
 }
+
+#[test]
+fn design_report_cites_block_format_offset() {
+    let text =
+        std::fs::read_to_string(repo_root().join("docs").join("DESIGN.md")).expect("DESIGN.md");
+    assert!(text.contains("Block format, Offset"));
+    assert!(text.contains("offset_zero_in_the_first_match_is_the_zero_offset_error"));
+}

@@ -60,6 +60,13 @@ pub struct DiffConfig {
     pub max_output_bytes: u64,
 }
 
+/// `test.*`
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TestConfig {
+    pub hang_seconds: u64,
+}
+
 /// The whole configuration file.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -71,6 +78,7 @@ pub struct Config {
     pub dict: DictConfig,
     pub conformance: ConformanceConfig,
     pub diff: DiffConfig,
+    pub test: TestConfig,
 }
 
 /// The repository root.
