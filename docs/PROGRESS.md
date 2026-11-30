@@ -18,7 +18,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P2-01 The full conformance run
 - [x] P2-02 The full malformed run
 - [x] P2-03 The fuzz smoke run
-- [ ] P2-04 Phase 2 end: push and record the manual check
+- [x] P2-04 Phase 2 end: push and record the manual check
 - [ ] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
 - [ ] P3-02 Refresh EVIDENCE.md and README.md
 - [ ] P3-03 Phase 3 end: push and record the manual check
@@ -87,3 +87,8 @@ fuzz_run diff_roundtrip smoke: 438 runs in 29s (limit 20), crashes 0, divergence
 fuzz_run diff_accept smoke: 123189 runs in 21s (limit 20), crashes 0, divergences 0; /tmp/cleanlz4-smoke-99771/fuzz-diff_accept-smoke.json
 Crashes: 0
 Divergences: 0
+
+### P2-04 — 0046b8d
+
+Push: skipped in sandbox (ssh unavailable); kukulu_run_finish pushes. Verify green at P2-02, no tracked changes since; decoder diff vs v0.2.0 empty.
+Manual check: NOT VERIFIED (human): testdata/results/conformance-0.2.1-P2-01.json shows 2349 of 2349 across ten categories and testdata/results/malformed-0.2.1-P2-02.json shows 144 of 144 with 0 panics; P2-03's log entry quotes five fuzz_run smoke lines, each with crashes 0; no fuzz campaign and no benchmark were run, and 0.2.0's fuzz-*-P2-03 to P2-07 files and bench-P2-09.json stand because git diff --stat --exit-code v0.2.0 HEAD -- crates/cleanlz4/src/ is empty
