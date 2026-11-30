@@ -6,7 +6,7 @@ Started: 2026-11-30T15:01:53.814Z
 ## Tasks
 
 - [x] P0-01 Confirm the corpora, the tool versions and the 0.2.0 decoder
-- [ ] P0-02 Confirm make check and the offline fuzz build
+- [x] P0-02 Confirm make check and the offline fuzz build
 - [ ] P0-03 Regenerate the corpus, record the baseline conformance run and lock down
 - [ ] P0-04 Phase 0 end: push and record the manual check
 - [ ] P1-01 The results writer never overwrites
@@ -30,3 +30,7 @@ Started: 2026-11-30T15:01:53.814Z
 ### P0-01 — 0954bc6
 
 Check-only. Corpora: cantrbry 11, silesia 12. manifest tests 3 passed, no 'absent' notice. lz4 -V: "*** LZ4 command line interface 64-bits v1.9.4, by Yann Collet ***" matches manifest; binding 1.11.1+lz4-1.10.0 matches Cargo.lock. Manifest rustc 1.99.1, cargo 1.99.1, cargo-fuzz 0.13.2. git diff v0.2.0 HEAD -- crates/cleanlz4/src/ printed nothing, rc 0. kukulu_verify all green.
+
+### P0-02 — 1e8f227
+
+Check-only. make check exit 0: "guard self-test: ok (707 cases)", "spec sources: ok (3 files)". kukulu_verify with fuzz/Cargo.toml: cargo +nightly fuzz build ok offline (Finished release, 38.6s).
