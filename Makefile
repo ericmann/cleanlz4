@@ -1,4 +1,8 @@
-GUARD = node /home/ericmann/.claude/plugins/cache/displacetech/kukulu/0.8.0/scripts/cleanroom-guard.mjs --self-test docs/cleanroom.json
+# The Kūkulu server sets KUKULU_PLUGIN_ROOT for every check it runs. The fallback is for a
+# `make check` typed by hand: the newest plugin in the cache, which inside the sandbox is the
+# only one mounted.
+KUKULU_PLUGIN_ROOT ?= $(lastword $(sort $(wildcard /home/ericmann/.claude/plugins/cache/displacetech/kukulu/*)))
+GUARD = node "$(KUKULU_PLUGIN_ROOT)/scripts/cleanroom-guard.mjs" --self-test docs/cleanroom.json
 
 .PHONY: check
 check:

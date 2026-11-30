@@ -17,7 +17,7 @@ A clean-room, memory-safe, zero-dependency Rust decoder for the LZ4 block and fr
 - fmt: `cargo fmt --all -- --check`
 - lint: `cargo clippy --workspace --all-targets -- -D warnings`
 - test: `cargo test --workspace`; one test: `cargo test --workspace <filter>`
-- guard: `node /home/ericmann/.claude/plugins/cache/displacetech/kukulu/0.8.0/scripts/cleanroom-guard.mjs --self-test docs/cleanroom.json`
+- guard: `node "$KUKULU_PLUGIN_ROOT/scripts/cleanroom-guard.mjs" --self-test docs/cleanroom.json`
 - deps: `bash scripts/check-deps.sh` (its own test: `bash scripts/test-check-deps.sh`)
 - spec sources: `node scripts/verify-spec-sources.mjs` (its own test: `node scripts/test-verify-spec-sources.mjs`)
 - all of the above: `make check`
