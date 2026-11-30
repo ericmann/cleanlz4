@@ -16,7 +16,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
 - [x] P1-06 Phase 1 end: push and record the manual check
 - [x] P2-01 The full conformance run
-- [ ] P2-02 The full malformed run
+- [x] P2-02 The full malformed run
 - [ ] P2-03 The fuzz smoke run
 - [ ] P2-04 Phase 2 end: push and record the manual check
 - [ ] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
@@ -72,3 +72,7 @@ Manual check: NOT VERIFIED (human): read the three new tests, results_writer_ref
 ### P2-01 — 0594677
 
 MANIFEST.json unchanged after make corpus. conformance 0.2.1-P2-01: passed 2349, total 2349, failed 0, ten categories; diff vs conformance-P2-01.json (minus task) empty. corpus_sha256 fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05. make conformance-check: "conformance check: 2349 of 2349 passed". EVIDENCE list+row, DESIGN Measurements section added. verify green.
+
+### P2-02 — c8fc7bf
+
+malformed 0.2.1-P2-02: total 144, matched_expected_error 144, panics 0. testdata/malformed/ unchanged. EVIDENCE list+row added. verify green.
