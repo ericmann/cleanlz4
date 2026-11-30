@@ -134,3 +134,37 @@ None. Round 2's three mutants were all killed, and round 1's two survivors were 
 ## Breaking call
 
 Breaking: no — CHANGELOG.md's newest entry, `## [0.2.1]`, has no `### Breaking changes` section. The public API, the `Error` variants and the decoder source are unchanged.
+
+## Contamination score
+
+Verdict: independence supported on every separable metric
+
+All six pairs were scored: 97 files, 6 skipped. `subject-vs-c` is read against the Rust-vs-C band (group `rust-vs-c`), and `subject-vs-indep` against the Rust-vs-Rust band (group `rust-vs-rust`).
+
+| Pair | Metric | Score | c | Band |
+|---|---|---|---|---|
+| subject-vs-c | ngram_jaccard@5 | 0.034923664122137404 | -0.41023059298014286 | below negative |
+| subject-vs-c | ngram_containment@5 | 0.11251152782047341 | 0.18688437858873258 | at or near negative |
+| subject-vs-c | ngram_jaccard@10 | 0.0005568492457223854 | -0.22265326638346433 | below negative |
+| subject-vs-c | ngram_containment@10 | 0.0027180627625401532 | -0.33369957726118804 | below negative |
+| subject-vs-c | ident_jaccard | 0.01277139208173691 | 0.007085591004829785 | at or near negative |
+| subject-vs-c | ident_match_rate_left | 0.0684931506849315 | 0.04740718711282272 | at or near negative |
+| subject-vs-c | comment_jaccard | 0.0000701877522372346 | null | not separated |
+| subject-vs-indep | ngram_jaccard@5 | 0.22453073506232984 | -0.0009634872201620449 | below negative |
+| subject-vs-indep | ngram_containment@5 | 0.4817091915155241 | -0.020565410567334658 | below negative |
+| subject-vs-indep | ngram_jaccard@10 | 0.052916564115185825 | 0.001611602178309473 | at or near negative |
+| subject-vs-indep | ngram_containment@10 | 0.13281443044230293 | -0.0356162097880585 | below negative |
+| subject-vs-indep | ident_jaccard | 0.07920792079207921 | 0.05056822623192597 | at or near negative |
+| subject-vs-indep | ident_match_rate_left | 0.1917808219178082 | 0.12875455573708683 | at or near negative |
+| subject-vs-indep | comment_jaccard | 0.0006782726656115759 | null | not separated |
+
+The full rows for the control pairs are in `docs/SIMILARITY.md`.
+
+## Attestation
+
+- Directory: `docs/attestation/` (moves to `docs/flights/cleanlz4-0-2-1/attestation/` on archive).
+- Manifest: `861c9e69d97c3fa5c87754eea1d750abca3b3ea3ee355fbf6cad65643dec162d`
+- Signer fingerprint: `sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75`
+- Result: `verify-attestation: PASS` (clean-room, container+proxy). All 12 checks passed. Commit `7bf17db`.
+- Notes: 34 coverage gaps. The 17 plan-task commits P0-01 to P3-03 each have no trailer (`untrailed-commit`) and no signature (`unsigned-commit`). The verifier also printed a note that unsigned commits are expected under container+proxy.
+- Evidence included: the four 0.2.1 result files under `testdata/results/`.
