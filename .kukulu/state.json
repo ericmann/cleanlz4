@@ -10,9 +10,15 @@
     "signing": "auto",
     "push": true,
     "pr": "draft",
-    "feedback": true
+    "feedback": true,
+    "archive": true,
+    "finalize": "draft",
+    "mergeMethod": "merge",
+    "syncBase": true,
+    "metrics": true,
+    "holdUnclassified": true
   },
-  "signing": null,
+  "signing": "off (sandbox: commits inside the boundary are unsigned; the signed checkpoints vouch for them)",
   "rounds": [],
   "archived": {
     "slug": "cleanlz4-0-2-0",
