@@ -11,7 +11,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P0-04 Phase 0 end: push and record the manual check
 - [x] P1-01 The results writer never overwrites
 - [x] P1-02 A strict corpus-manifest check
-- [ ] P1-03 Kill the zero-offset mutant by assertion
+- [x] P1-03 Kill the zero-offset mutant by assertion
 - [ ] P1-04 Measure test.hang_seconds and decide
 - [ ] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
 - [ ] P1-06 Phase 1 end: push and record the manual check
@@ -51,3 +51,7 @@ Added write_result_in (create_new, AlreadyExists -> "<path>: result file already
 ### P1-02 — dad49a7
 
 verify_corpora helper; lenient test unchanged in name, strict #[ignore] test added, 5 scratch-tree tests. Results: "test result: ok. 8 passed; 0 failed; 1 ignored" and with --ignored "1 passed; 0 failed". CLAUDE.md line 25 already has 'manifest -- --ignored' (not edited). DESIGN decision added. verify green (strict form ran as extra command).
+
+### P1-03 — 50feef4
+
+Added test.hang_seconds=10 (⚠️ ASSUMPTION, untuned until P1-04) to config.json, TestConfig in oracle config.rs, tests in config.rs/design.rs, crates/cleanlz4/tests/block.rs (3 tests, thread + recv_timeout). Interpretation: config.json changed per task despite flight note 4. Mutant (offset==0 check deleted via Edit): offset_zero_in_the_first_match_is_the_zero_offset_error FAILED "decompress_block did not return within 10 s (test.hang_seconds)", other two passed, run took 11 s and returned by itself. Undo proven: git diff --exit-code -- crates/cleanlz4/src/ rc 0. Healthy run: "decode returned in 0 us" (both decoding tests). verify green incl. fuzz build.
