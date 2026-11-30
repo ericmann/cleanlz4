@@ -22,7 +22,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
 - [x] P3-02 Refresh EVIDENCE.md and README.md
 - [x] P3-03 Phase 3 end: push and record the manual check
-- [ ] R1-01 Pin the results writer's refusal message and its other-error branch
+- [x] R1-01 Pin the results writer's refusal message and its other-error branch
 
 ## Log
 
@@ -107,3 +107,10 @@ EVIDENCE: Results paragraph rewritten per flight, paragraph under table extended
 Push: skipped in sandbox (ssh unavailable); kukulu_run_finish pushes. Verify green at P3-02, no changes since. Note: P3-02's commit also swept in docs/PROGRESS.md via git add docs (harmless).
 Similarity: docs/kukulu.json holds SPEC 5.3's six pairs in two groups. Group rust-vs-c: independent-vs-c (negative), derived-vs-c (positive), subject-vs-c (test). Group rust-vs-rust: rust-independent-vs-indep (negative), rust-derived-vs-indep (positive), subject-vs-indep (test). Each test pair is placed against its own group's controls, so the Rust-vs-C band applies to subject-vs-c and the Rust-vs-Rust band to subject-vs-indep. SUMMARY.md says which band applies to each test pair and repeats the tool's verdict verbatim, never reworded or overridden (SPEC 5.3). If kukulu_similarity refuses a pair's directory, SUMMARY.md says which pair was not scored and why; the planner could not check the prior-art trees. The PR stays a draft (policies.finalize is draft).
 Manual check: NOT VERIFIED (human): the owner reads docs/SIMILARITY.md (written by the summarize stage) as SPEC 5.3 directs, subject-vs-indep against the two Rust-vs-Rust controls and subject-vs-c against the two Rust-vs-C controls; the owner runs node docs/flights/cleanlz4-0-2-1/attestation/verify.mjs docs/flights/cleanlz4-0-2-1/attestation --key sha256:<owner's fingerprint> from a clean checkout on a second machine; the owner marks the draft PR ready and merges it
+
+### R1-01 — 0b45afa
+
+Added results_writer_refusal_text_is_exact and results_writer_reports_other_open_failures_as_io_errors. No defect in results.rs; unchanged.
+Mutant A failed test (1): left "result file already exists; not overwritten/tmp/cleanlz4-results-131939-exact/malformed-scratch.json" vs right "/tmp/...-exact/malformed-scratch.json: result file already exists; not overwritten".
+Mutant B failed test (2): "/tmp/cleanlz4-results-132432-other/plain/x.json: result file already exists; not overwritten" (assert no 'already exists').
+Both undone with git checkout; git diff --exit-code on results.rs clean. kukulu_verify green.
