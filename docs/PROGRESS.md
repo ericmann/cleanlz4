@@ -19,7 +19,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P2-02 The full malformed run
 - [x] P2-03 The fuzz smoke run
 - [x] P2-04 Phase 2 end: push and record the manual check
-- [ ] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
+- [x] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
 - [ ] P3-02 Refresh EVIDENCE.md and README.md
 - [ ] P3-03 Phase 3 end: push and record the manual check
 
@@ -92,3 +92,7 @@ Divergences: 0
 
 Push: skipped in sandbox (ssh unavailable); kukulu_run_finish pushes. Verify green at P2-02, no tracked changes since; decoder diff vs v0.2.0 empty.
 Manual check: NOT VERIFIED (human): testdata/results/conformance-0.2.1-P2-01.json shows 2349 of 2349 across ten categories and testdata/results/malformed-0.2.1-P2-02.json shows 144 of 144 with 0 panics; P2-03's log entry quotes five fuzz_run smoke lines, each with crashes 0; no fuzz campaign and no benchmark were run, and 0.2.0's fuzz-*-P2-03 to P2-07 files and bench-P2-09.json stand because git diff --stat --exit-code v0.2.0 HEAD -- crates/cleanlz4/src/ is empty
+
+### P3-01 — f9c6ccb
+
+Both crates 0.2.1; lockfile diffs are exactly the four version lines (Cargo.lock x2, fuzz/Cargo.lock x2). CHANGELOG [0.2.1] - 2026-11-30 with link line, no Breaking changes heading. Figures read from files/logs: 2349/2349 x2, 144/144 x2, smoke runs 299,444 / 794,446 / 227,328 / 438 / 123,189. release.rs tests pass. verify green incl. fuzz build.
