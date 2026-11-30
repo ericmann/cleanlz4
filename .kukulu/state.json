@@ -27,5 +27,25 @@
     "loggerHash": "4619fb5032d9075cf7748d4e8047b8e02b4856adebaa0fb39477a823aa6dbe24",
     "hooksHash": "23aa42369659ada58179a63d6b0166fea3cf81e8ad0703bf814e5ebf37c2d0f3",
     "cleanroomHash": "848c1377c630500936a786035325e371afea6faea5c65fbf28782bf349e9e821"
+  },
+  "timeline": [
+    {
+      "event": "start",
+      "stage": "plan",
+      "round": 0,
+      "at": "2026-11-30T14:39:09.215Z"
+    }
+  ],
+  "harness": [
+    {
+      "name": "claude-code",
+      "version": "2.1.332"
+    }
+  ],
+  "offer": {
+    "stage": "plan",
+    "round": 0,
+    "progress": "-",
+    "count": 1
   }
 }
