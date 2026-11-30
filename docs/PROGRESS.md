@@ -8,7 +8,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P0-01 Confirm the corpora, the tool versions and the 0.2.0 decoder
 - [x] P0-02 Confirm make check and the offline fuzz build
 - [x] P0-03 Regenerate the corpus, record the baseline conformance run and lock down
-- [ ] P0-04 Phase 0 end: push and record the manual check
+- [x] P0-04 Phase 0 end: push and record the manual check
 - [ ] P1-01 The results writer never overwrites
 - [ ] P1-02 A strict corpus-manifest check
 - [ ] P1-03 Kill the zero-offset mutant by assertion
@@ -38,3 +38,8 @@ Check-only. make check exit 0: "guard self-test: ok (707 cases)", "spec sources:
 ### P0-03 — 99350b6
 
 make corpus: MANIFEST.json unchanged (git diff rc 0). conformance 0.2.1-P0-03: 2349 of 2349 passed, 10 categories; diff against conformance-P2-01.json (minus task) empty. corpus_sha256 fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05. EVIDENCE.md: list entry in byte order + last Results row (0.2.1). results tests 7 pass. Lockdown: P0-03 done, no URL is allowed from here.
+
+### P0-04 — 8a4b646
+
+Push: attempted, failed in sandbox (cannot run ssh); kukulu_run_finish pushes at the end. Tree unchanged since the green kukulu_verify of P0-03.
+Manual check: NOT VERIFIED (human): testdata/results/conformance-0.2.1-P0-03.json matches 0.2.0's conformance-P2-01.json in corpus_sha256, total, passed and every category; the log entries of P0-01 and P0-02 show both corpora matching testdata/MANIFEST.json, the lz4 program at v1.9.4, the binding at 1.11.1+lz4-1.10.0, the decoder identical to tag v0.2.0, make check green and the fuzz build succeeding offline; kukulu_status reports cleanroom.lockdown true
