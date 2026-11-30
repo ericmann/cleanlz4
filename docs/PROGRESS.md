@@ -20,7 +20,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P2-03 The fuzz smoke run
 - [x] P2-04 Phase 2 end: push and record the manual check
 - [x] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
-- [ ] P3-02 Refresh EVIDENCE.md and README.md
+- [~] P3-02 Refresh EVIDENCE.md and README.md
 - [ ] P3-03 Phase 3 end: push and record the manual check
 
 ## Log

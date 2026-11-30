@@ -35,6 +35,23 @@ frame formats and XXH32, written from the three documents in `docs/spec/` alone.
 See `CHANGELOG.md` for the entry and `docs/EVIDENCE.md` for the result files.
 0.1.0's plan, review and summary are under `docs/flights/cleanlz4/`.
 
+## 0.2.1
+
+0.2.1 is a patch release that changes no decoder code (`crates/cleanlz4/src/`
+is byte-identical to 0.2.0):
+
+- the results writer never overwrites a result file, and result files carry the
+  release version in their names (for example `conformance-0.2.1-P2-01.json`);
+- a strict corpus check, `cargo test -p oracle --test manifest -- --ignored`,
+  which fails when the corpora are absent;
+- a zero-offset test that fails by assertion and not by hanging, with its key
+  `test.hang_seconds` in `testdata/config.json`;
+- a re-verification: the full conformance and malformed runs and a fuzz smoke
+  run, with 0.2.0's hour-long fuzz runs and benchmark standing.
+
+See `CHANGELOG.md` for the entry and `docs/EVIDENCE.md` for the result files.
+0.2.0's plan, review and summary are under `docs/flights/cleanlz4-0-2-0/`.
+
 ## Attestation
 
 The 0.2.0 flight's clean-room attestation bundle is published in
@@ -64,6 +81,10 @@ checkout, this verifies the archived 0.2.0 bundle:
 node docs/flights/cleanlz4-0-2-0/attestation/verify.mjs docs/flights/cleanlz4-0-2-0/attestation --key sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75
 ```
 
+The 0.2.1 flight's bundle is written by the summarize stage and archived at
+`docs/flights/cleanlz4-0-2-1/attestation/`.
+
+
 ## Commands
 
 - fmt: `cargo fmt --all -- --check`
@@ -74,6 +95,8 @@ node docs/flights/cleanlz4-0-2-0/attestation/verify.mjs docs/flights/cleanlz4-0-
   the dependency check (`bash scripts/check-deps.sh`) and the spec-source check
   (`node scripts/verify-spec-sources.mjs`)
 - corpus and conformance: `make corpus`, `make conformance TASK=<id> CATEGORIES=<list|all>`, `make conformance-check`
+- strict corpus check: `cargo test -p oracle --test manifest -- --ignored` (fails when `testdata/corpora/` is absent)
+- `TASK` is the release version, a hyphen and the task id, for example `0.2.1-P2-01`
 - malformed corpus: `make malformed TASK=<id>`
 - benchmarks: `make bench TASK=<id>`
 - fuzz: `make fuzz-smoke`, `make fuzz-run TARGET=<target> TASK=<id>`; build with `cargo +nightly fuzz build`
