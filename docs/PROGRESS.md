@@ -17,7 +17,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P1-06 Phase 1 end: push and record the manual check
 - [x] P2-01 The full conformance run
 - [x] P2-02 The full malformed run
-- [ ] P2-03 The fuzz smoke run
+- [x] P2-03 The fuzz smoke run
 - [ ] P2-04 Phase 2 end: push and record the manual check
 - [ ] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
 - [ ] P3-02 Refresh EVIDENCE.md and README.md
@@ -76,3 +76,14 @@ MANIFEST.json unchanged after make corpus. conformance 0.2.1-P2-01: passed 2349,
 ### P2-02 — c8fc7bf
 
 malformed 0.2.1-P2-02: total 144, matched_expected_error 144, panics 0. testdata/malformed/ unchanged. EVIDENCE list+row added. verify green.
+
+### P2-03 — b03ba9c
+
+Check-only. Fuzz build verified offline in P1-03 (fuzz sources unchanged since; make fuzz-smoke rebuilt fine). make fuzz-smoke exit=0; testdata/regressions and results clean.
+fuzz_run no_panic_block smoke: 299444 runs in 38s (limit 20), crashes 0, divergences 0; /tmp/cleanlz4-smoke-99346/fuzz-no_panic_block-smoke.json
+fuzz_run no_panic_frame smoke: 794446 runs in 21s (limit 20), crashes 0, divergences 0; /tmp/cleanlz4-smoke-99497/fuzz-no_panic_frame-smoke.json
+fuzz_run no_panic_stream smoke: 227328 runs in 21s (limit 20), crashes 0, divergences 0; /tmp/cleanlz4-smoke-99583/fuzz-no_panic_stream-smoke.json
+fuzz_run diff_roundtrip smoke: 438 runs in 29s (limit 20), crashes 0, divergences 0; /tmp/cleanlz4-smoke-99677/fuzz-diff_roundtrip-smoke.json
+fuzz_run diff_accept smoke: 123189 runs in 21s (limit 20), crashes 0, divergences 0; /tmp/cleanlz4-smoke-99771/fuzz-diff_accept-smoke.json
+Crashes: 0
+Divergences: 0
