@@ -134,6 +134,7 @@ testdata/results/fuzz-no_panic_frame-P4-05.json
 testdata/results/fuzz-no_panic_stream-P2-05.json
 testdata/results/fuzz-no_panic_stream-P4-06.json
 testdata/results/malformed-0.2.1-P1-01.json
+testdata/results/malformed-0.2.1-P2-02.json
 testdata/results/malformed-P2-02.json
 testdata/results/malformed-P2-13.json
 testdata/results/malformed-R3-02.json
@@ -173,6 +174,7 @@ The `Flight` column says which flight produced a file. The 0.1.0 rows keep that 
 | 0.2.1 | `testdata/results/conformance-0.2.1-P0-03.json` | 2349 of 2349 passed across all ten categories (baseline of the 0.2.1 flight); `corpus_sha256` fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05 |
 | 0.2.1 | `testdata/results/malformed-0.2.1-P1-01.json` | 144 of 144 matched their expected error, 0 panics; the first file written by the no-overwrite writer, and a second run with the same `TASK` was refused |
 | 0.2.1 | `testdata/results/conformance-0.2.1-P2-01.json` | 2349 of 2349 passed across all ten categories; `corpus_sha256` fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05 |
+| 0.2.1 | `testdata/results/malformed-0.2.1-P2-02.json` | 144 of 144 matched their expected error, 0 panics |
 
 The 0.1.0 fuzz results are one hour per target (`fuzz.seconds_per_target`): `no_panic_block`, `no_panic_frame`, `no_panic_stream`, `diff_roundtrip` and `diff_accept` (P4-04 to P4-08), plus the `diff_accept` re-run after triage (P4-09). `docs/DESIGN.md` `## Divergence triage` has the 100 divergences of P4-08, all one end-of-block case resolved as the `end-of-block-room` normalization. The 0.2.0 fuzz results repeat the five targets on the 0.2.0 code (P2-03 to P2-07) with 0 crashes and 0 divergences; no `fuzz-*-P2-08` re-run was needed, because nothing was left to triage (`docs/DESIGN.md` `## Divergence triage`, "0.2.0 re-verification (P2-08)").
 
