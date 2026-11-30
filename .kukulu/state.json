@@ -1,8 +1,8 @@
 {
-  "round": 0,
-  "implemented": true,
-  "reviewed": false,
-  "verdict": null,
+  "round": 1,
+  "implemented": false,
+  "reviewed": true,
+  "verdict": "CHANGES REQUESTED",
   "summarized": false,
   "halted": null,
   "preexistingUntracked": [],
@@ -19,7 +19,21 @@
     "holdUnclassified": true
   },
   "signing": "off (sandbox: commits inside the boundary are unsigned; the signed checkpoints vouch for them)",
-  "rounds": [],
+  "rounds": [
+    {
+      "round": 1,
+      "fixTasks": 1,
+      "unblocked": 0,
+      "verdict": "CHANGES REQUESTED",
+      "nonConverging": false,
+      "sources": {
+        "review": 0,
+        "mutation": 1,
+        "blocked": 0
+      },
+      "at": "2026-11-30T15:41:54.143Z"
+    }
+  ],
   "archived": {
     "slug": "cleanlz4-0-2-0",
     "dir": "docs/flights/cleanlz4-0-2-0",

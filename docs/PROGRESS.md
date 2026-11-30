@@ -22,6 +22,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
 - [x] P3-02 Refresh EVIDENCE.md and README.md
 - [x] P3-03 Phase 3 end: push and record the manual check
+- [ ] R1-01 Pin the results writer's refusal message and its other-error branch
 
 ## Log
 
