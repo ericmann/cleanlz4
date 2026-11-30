@@ -15,7 +15,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P1-04 Measure test.hang_seconds and decide
 - [x] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
 - [x] P1-06 Phase 1 end: push and record the manual check
-- [~] P2-01 The full conformance run
+- [x] P2-01 The full conformance run
 - [ ] P2-02 The full malformed run
 - [ ] P2-03 The fuzz smoke run
 - [ ] P2-04 Phase 2 end: push and record the manual check
@@ -68,3 +68,7 @@ Rows agree. CLAUDE.md:33 "| `crates/cleanlz4/src/xxh32.rs` | XXH32, one-shot and
 
 Push: skipped in sandbox (ssh unavailable); kukulu_run_finish pushes. Verify green at P1-05, tree unchanged.
 Manual check: NOT VERIFIED (human): read the three new tests, results_writer_refuses_an_existing_file_and_keeps_its_bytes in crates/oracle/tests/results.rs, corpus_files_on_disk_match_manifest_strict in crates/oracle/tests/manifest.rs and offset_zero_in_the_first_match_is_the_zero_offset_error in crates/cleanlz4/tests/block.rs; confirm from P1-03's log entry, which quotes the failure line, that the zero-offset test failed by assertion and not by hanging when the mutant was applied; read DESIGN.md Measurements, test.hang_seconds (0.2.1 P1-04), and confirm the decision follows its table
+
+### P2-01 — 0594677
+
+MANIFEST.json unchanged after make corpus. conformance 0.2.1-P2-01: passed 2349, total 2349, failed 0, ten categories; diff vs conformance-P2-01.json (minus task) empty. corpus_sha256 fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05. make conformance-check: "conformance check: 2349 of 2349 passed". EVIDENCE list+row, DESIGN Measurements section added. verify green.
