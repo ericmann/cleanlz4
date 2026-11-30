@@ -20,7 +20,7 @@ Started: 2026-11-30T15:01:53.814Z
 - [x] P2-03 The fuzz smoke run
 - [x] P2-04 Phase 2 end: push and record the manual check
 - [x] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
-- [~] P3-02 Refresh EVIDENCE.md and README.md
+- [x] P3-02 Refresh EVIDENCE.md and README.md
 - [ ] P3-03 Phase 3 end: push and record the manual check
 
 ## Log
@@ -96,3 +96,7 @@ Manual check: NOT VERIFIED (human): testdata/results/conformance-0.2.1-P2-01.jso
 ### P3-01 — f9c6ccb
 
 Both crates 0.2.1; lockfile diffs are exactly the four version lines (Cargo.lock x2, fuzz/Cargo.lock x2). CHANGELOG [0.2.1] - 2026-11-30 with link line, no Breaking changes heading. Figures read from files/logs: 2349/2349 x2, 144/144 x2, smoke runs 299,444 / 794,446 / 227,328 / 438 / 123,189. release.rs tests pass. verify green incl. fuzz build.
+
+### P3-02 — 27bd4d7
+
+EVIDENCE: Results paragraph rewritten per flight, paragraph under table extended, Done checklist rewritten for SPEC 0.4 six items, none blocked/skipped. Fenced list checked against git ls-files (all result files named; results tests pass). README: ## 0.2.1 section, Commands (strict check, TASK form), Attestation sentence; owner's fingerprint/verify text and P1-05 paragraph unchanged. No new test. verify green.
