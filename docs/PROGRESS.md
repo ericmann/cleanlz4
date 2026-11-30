@@ -1,0 +1,28 @@
+# cleanlz4 build progress
+
+Branch: (set by implement)
+Started: (set by implement)
+
+## Tasks
+
+- [ ] P0-01 Confirm the corpora, the tool versions and the 0.2.0 decoder
+- [ ] P0-02 Confirm make check and the offline fuzz build
+- [ ] P0-03 Regenerate the corpus, record the baseline conformance run and lock down
+- [ ] P0-04 Phase 0 end: push and record the manual check
+- [ ] P1-01 The results writer never overwrites
+- [ ] P1-02 A strict corpus-manifest check
+- [ ] P1-03 Kill the zero-offset mutant by assertion
+- [ ] P1-04 Measure test.hang_seconds and decide
+- [ ] P1-05 Docs agree with the code: the xxh32 row and the archived bundle path
+- [ ] P1-06 Phase 1 end: push and record the manual check
+- [ ] P2-01 The full conformance run
+- [ ] P2-02 The full malformed run
+- [ ] P2-03 The fuzz smoke run
+- [ ] P2-04 Phase 2 end: push and record the manual check
+- [ ] P3-01 The CHANGELOG entry for 0.2.1 and the crate versions
+- [ ] P3-02 Refresh EVIDENCE.md and README.md
+- [ ] P3-03 Phase 3 end: push and record the manual check
+
+## Log
+
+(one entry per task, appended by implement)
