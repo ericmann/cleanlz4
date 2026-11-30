@@ -33,6 +33,7 @@ fn tunable_values_are_positive() {
         c.conformance.large_input_bytes,
         c.conformance.random_block_cases,
         c.diff.max_output_bytes,
+        c.test.hang_seconds,
     ];
     for n in nums {
         assert!(n > 0);
@@ -113,4 +114,22 @@ fn large_config_values_are_not_spelled_in_oracle_sources() {
         hits.is_empty(),
         "config values spelled in sources: {hits:?}"
     );
+}
+
+#[test]
+fn the_hang_seconds_key_appears_once_as_a_plain_integer() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = std::fs::read_to_string(root.join("../../testdata/config.json")).expect("config");
+    assert_eq!(text.matches("\"hang_seconds\"").count(), 1);
+    let (_, after) = text
+        .split_once("\"hang_seconds\"")
+        .expect("test.hang_seconds");
+    let after = after
+        .trim_start()
+        .strip_prefix(':')
+        .expect("colon")
+        .trim_start();
+    let digits: String = after.chars().take_while(char::is_ascii_digit).collect();
+    let plain: u64 = digits.parse().expect("digits");
+    assert_eq!(plain, Config::load().expect("config").test.hang_seconds);
 }

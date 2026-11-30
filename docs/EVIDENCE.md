@@ -16,6 +16,8 @@ testdata/results/bench-P1-07.json
 testdata/results/bench-P2-09.json
 testdata/results/bench-P4-10.json
 testdata/results/bench-P4-11.json
+testdata/results/conformance-0.2.1-P0-03.json
+testdata/results/conformance-0.2.1-P2-01.json
 testdata/results/conformance-P0-03.json
 testdata/results/conformance-P1-12.json
 testdata/results/conformance-P2-01.json
@@ -131,6 +133,8 @@ testdata/results/fuzz-no_panic_frame-P2-04.json
 testdata/results/fuzz-no_panic_frame-P4-05.json
 testdata/results/fuzz-no_panic_stream-P2-05.json
 testdata/results/fuzz-no_panic_stream-P4-06.json
+testdata/results/malformed-0.2.1-P1-01.json
+testdata/results/malformed-0.2.1-P2-02.json
 testdata/results/malformed-P2-02.json
 testdata/results/malformed-P2-13.json
 testdata/results/malformed-R3-02.json
@@ -140,7 +144,7 @@ The 100 `testdata/results/divergences/*.bin` files are the `diff_accept` diverge
 
 ## Results
 
-The `Flight` column says which flight produced a file. The 0.1.0 rows keep that flight's task ids; its plan is `docs/flights/cleanlz4/PLAN.md`, and its review and summary are in the same directory. The 0.2.0 rows are this flight's (`docs/PLAN.md`).
+The `Flight` column says which flight produced a file. The 0.1.0 rows keep that flight's task ids; its plan is `docs/flights/cleanlz4/PLAN.md`, and its review and summary are in the same directory. The 0.1.0 rows' plan is `docs/flights/cleanlz4/PLAN.md`. The 0.2.0 rows' plan is `docs/flights/cleanlz4-0-2-0/PLAN.md`, with its review and summary in that directory. The 0.2.1 rows are the files with `0.2.1-` in their names; their plan is this flight's `docs/PLAN.md`.
 
 | Flight | File | Headline counts |
 |---|---|---|
@@ -167,48 +171,51 @@ The `Flight` column says which flight produced a file. The 0.1.0 rows keep that 
 | 0.2.0 | `testdata/results/fuzz-diff_roundtrip-P2-06.json` | target `diff_roundtrip`, 3,601 s, 61,410 runs, 0 crashes, 0 divergences, 437 corpus entries, seed 1 |
 | 0.2.0 | `testdata/results/fuzz-diff_accept-P2-07.json` | target `diff_accept`, 3,601 s, 14,818,411 runs, 0 crashes, 0 divergences, 738 corpus entries, seed 1 |
 | 0.2.0 | `testdata/results/bench-P2-09.json` | 23 corpus files, 0.2.0 code; cleanlz4 410.9 to 2,275 MB/s (aggregate 559.6), oracle 185.8 to 1,983.4 MB/s; no target |
+| 0.2.1 | `testdata/results/conformance-0.2.1-P0-03.json` | 2349 of 2349 passed across all ten categories (baseline of the 0.2.1 flight); `corpus_sha256` fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05 |
+| 0.2.1 | `testdata/results/malformed-0.2.1-P1-01.json` | 144 of 144 matched their expected error, 0 panics; the first file written by the no-overwrite writer, and a second run with the same `TASK` was refused |
+| 0.2.1 | `testdata/results/conformance-0.2.1-P2-01.json` | 2349 of 2349 passed across all ten categories; `corpus_sha256` fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05 |
+| 0.2.1 | `testdata/results/malformed-0.2.1-P2-02.json` | 144 of 144 matched their expected error, 0 panics |
 
-The 0.1.0 fuzz results are one hour per target (`fuzz.seconds_per_target`): `no_panic_block`, `no_panic_frame`, `no_panic_stream`, `diff_roundtrip` and `diff_accept` (P4-04 to P4-08), plus the `diff_accept` re-run after triage (P4-09). `docs/DESIGN.md` `## Divergence triage` has the 100 divergences of P4-08, all one end-of-block case resolved as the `end-of-block-room` normalization. The 0.2.0 fuzz results repeat the five targets on the 0.2.0 code (P2-03 to P2-07) with 0 crashes and 0 divergences; no `fuzz-*-P2-08` re-run was needed, because nothing was left to triage (`docs/DESIGN.md` `## Divergence triage`, "0.2.0 re-verification (P2-08)").
+The 0.1.0 fuzz results are one hour per target (`fuzz.seconds_per_target`): `no_panic_block`, `no_panic_frame`, `no_panic_stream`, `diff_roundtrip` and `diff_accept` (P4-04 to P4-08), plus the `diff_accept` re-run after triage (P4-09). `docs/DESIGN.md` `## Divergence triage` has the 100 divergences of P4-08, all one end-of-block case resolved as the `end-of-block-room` normalization. The 0.2.0 fuzz results repeat the five targets on the 0.2.0 code (P2-03 to P2-07) with 0 crashes and 0 divergences; no `fuzz-*-P2-08` re-run was needed, because nothing was left to triage (`docs/DESIGN.md` `## Divergence triage`, "0.2.0 re-verification (P2-08)"). The 0.2.1 flight ran no fuzz campaign and no benchmark: its smoke run (five targets, 0 crashes, 0 divergences) is in P2-03's log entry in `docs/PROGRESS.md`.
 
 ## Done checklist
 
-SPEC section 1, "Done means" (SPEC 0.3):
+SPEC section 1, "Done means" (SPEC 0.4):
 
 1. **Every requirement in section 6 has its tests: met.**
-   Shown by `docs/DESIGN.md` (Spec rules implemented, Differential rules) and
-   the tests under `crates/cleanlz4/tests/` and `crates/oracle/tests/`. The
-   evidence files are `testdata/results/conformance-P2-01.json` (2349 of 2349
-   passed across all ten categories, dictionaries included) and
-   `testdata/results/malformed-P2-02.json` (144 of 144 matched, 0 panics).
-   Every `dictionary` entry is decoded by the `lz4` program (SPEC section 6.5,
-   Dictionary oracle) and by cleanlz4, and the outputs are compared, in
-   `crates/oracle/tests/dict_corpus.rs`; the C library's frame API takes no
-   dictionary, which is why the `lz4` program is the oracle for these frames.
-2. **Every command in section 7 exits zero: met.**
-   `make check` (fmt, clippy, tests, guard self-test, both deps scripts, both
-   spec-source scripts) exited zero in P0-02 and through `kukulu_verify` on
-   every task of this flight; `make fuzz-smoke` in P0-02 and P1-06;
-   `make corpus` in P0-03, P1-01 and P2-01; `make conformance` in P0-03 and
-   P2-01; `make conformance-check` in P0-03 and every task that touched the
-   decoder, the runner or the dictionary module; `make malformed` in P2-02;
-   `make fuzz-run` (five targets) in P2-03 to P2-07; `make bench` in P1-05,
-   P1-07 and P2-09; `cargo +nightly fuzz build` in P0-02, P1-06 and P3-01.
+   The decoder and its tests are 0.2.0's (`docs/DESIGN.md`, Spec rules
+   implemented and Differential rules; the tests under `crates/cleanlz4/tests/`
+   and `crates/oracle/tests/`), plus this flight's `crates/cleanlz4/tests/block.rs`.
+   The evidence files are `testdata/results/conformance-0.2.1-P2-01.json`
+   (2349 of 2349 passed across all ten categories, dictionaries included) and
+   `testdata/results/malformed-0.2.1-P2-02.json` (144 of 144 matched, 0 panics).
+2. **Every command in section 7 exits zero: met for this flight's commands.**
+   `make check` and `cargo +nightly fuzz build` exited zero in P0-02, and the
+   fmt, lint, test, guard and deps commands again on every task through
+   `kukulu_verify`; `make corpus` and `make conformance` in P0-03 and P2-01;
+   `make conformance-check` in P2-01; `make malformed` in P1-01 and P2-02;
+   `make fuzz-smoke` in P2-03. `make fuzz-run` and `make bench` were not run in
+   this flight, by SPEC section 8 Phase 2, and last exited zero in 0.2.0 (its
+   P2-03 to P2-07 and P2-09).
 3. **The fuzz campaign has run for its configured duration with zero crashes,
    and every divergence is triaged in `docs/DESIGN.md`: met.**
-   The five targets ran 3,601 s each on the 0.2.0 code: `no_panic_block`
-   37,841,791 runs, `no_panic_frame` 142,651,039, `no_panic_stream`
-   30,891,817, `diff_roundtrip` 61,410, `diff_accept` 14,818,411
-   (`fuzz-*-P2-03.json` to `P2-07.json`), each with 0 crashes and 0
-   divergences. The 100 divergences of 0.1.0 are triaged in `## Divergence
-   triage`, and its "0.2.0 re-verification (P2-08)" says none were found.
+   0.2.0's five one-hour runs stand: `fuzz-no_panic_block-P2-03.json`,
+   `fuzz-no_panic_frame-P2-04.json`, `fuzz-no_panic_stream-P2-05.json`,
+   `fuzz-diff_roundtrip-P2-06.json` and `fuzz-diff_accept-P2-07.json`, each with
+   0 crashes and 0 divergences, because
+   `git diff --stat --exit-code v0.2.0 HEAD -- crates/cleanlz4/src/` is empty.
+   This flight added a smoke run of the five targets with no crash (P2-03).
 4. **`kukulu_similarity` has produced `docs/SIMILARITY.md` with the
    same-language controls, and `kukulu_attest` has produced a bundle that
    passes `verify.mjs`: owed to the summarize stage.**
+   The bundle is written under `docs/attestation/` and archived to `docs/flights/cleanlz4-0-2-1/attestation/`.
+   0.1.0's bundle is archived at `docs/flights/cleanlz4/attestation/` and 0.2.0's at `docs/flights/cleanlz4-0-2-0/attestation/`.
 5. **`CHANGELOG.md` has a numbered entry for the release and the crate versions
-   match it: met.** `CHANGELOG.md` has `## [0.2.0]`, both crates are `0.2.0`
+   match it: met.** `CHANGELOG.md` has `## [0.2.1]`, both crates are `0.2.1`
    (P3-01), and `crates/oracle/tests/release.rs` holds it.
-6. **A draft PR is open: owed to the end of the run** (`kukulu_run_finish`
-   opens it).
+6. **A draft PR is open and stays a draft until the owner's manual checks are
+   done: owed to the end of the run** (`policies.finalize` is `draft`;
+   `kukulu_run_finish` opens it).
 
 ### Blocked and skipped tasks
 

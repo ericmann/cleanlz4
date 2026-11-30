@@ -17,5 +17,6 @@
     "large_input_bytes": 8388608,
     "random_block_cases": 2000
   },
-  "diff": { "max_output_bytes": 67108864 }
+  "diff": { "max_output_bytes": 67108864 },
+  "test": { "hang_seconds": 10 }
 }

@@ -67,6 +67,9 @@
 - Fuzz runner (SPEC sections 7, 5.4, 5.1, 3.5, 3.6): `fuzz_run --target <t> --task <id> [--smoke]` seeds `fuzz/corpus/<t>/` from the malformed corpus, runs `cargo +nightly fuzz run -a <t> fuzz/corpus/<t> -- -max_total_time=<fuzz.seconds_per_target, or fuzz.smoke_seconds> -seed=<fuzz.seed> -print_final_stats=1` with `CLEANLZ4_DIVERGENCE_DIR` set, logs every line with the elapsed seconds to `fuzz/logs/<t>-<id>.log`, and writes the result from what it observed: `runs` from the final statistics, `crashes` as new files under `fuzz/artifacts/<t>/`, `divergences` as new `.bin` files in the divergence directory, `corpus_entries` as the files in the corpus. A result is data, so crashes still exit zero; each crash is copied to `testdata/regressions/<t>-<16 hex of SHA-256>.bin`, and an entry is added to `testdata/regressions/index.json` only when the input is triaged. It exits non-zero when the fuzzer cannot start or stops early without a crash. A smoke run writes its result and divergences to a temporary directory. Held by `tests/fuzzrun.rs` and `tests/regressions.rs`.
 - Dictionary entries against the `lz4` program (SPEC section 6.5, Dictionary oracle; Frame format, "Dictionary ID"): every `dictionary` entry of the conformance corpus, frames through `oracle::cli::decompress_frame_with_dict` and bare blocks through `oracle::cli::decompress_block_with_dict` (a minimal hand-built frame), is decoded by the `lz4` program and by cleanlz4 with the entry's dictionary and id; both outputs must equal the recorded input in length and SHA-256 and each other. A frame with a Dict-ID decoded without a dictionary must be `DictionaryRequired`. Held by `tests/dict_corpus.rs` (`every_dictionary_entry_decodes_identically_with_the_lz4_program_and_cleanlz4`, `dict_id_frames_without_a_dictionary_are_dictionary_required`, `the_dictionary_category_covers_blocks_frames_and_every_configured_size`).
 - One scratch buffer per frame (SPEC section 6.1, Bounded memory; Frame format, "Block Maximum Size" ("This information is useful to help the decoder allocate memory"); Block format, "Implementation notes", Safe decoding): a regular frame's `FrameState` owns one `scratch` `Vec` that every compressed block decodes into (taken, cleared, decoded into with the same bound as before, put back); a legacy frame owns one for its whole frame (`decode_legacy_frame` locally, the streaming `Decoder` in a field replaced when the frame ends). At most one scratch buffer is alive, none outlives its frame and its capacity never passes one block's bound, so the section 6.1 bound is unchanged. Held by `streaming_legacy_scratch_is_freed_at_the_end_mark`, `streaming_legacy_scratch_is_freed_at_the_next_magic`, `one_shot_fresh_allocations_do_not_grow_with_the_block_count`, `streaming_fresh_allocations_do_not_grow_with_the_block_count` and `legacy_fresh_allocations_do_not_grow_with_the_block_count` (`tests/scratch.rs`) and the four memory tests `bomb_peak_allocation_is_bounded`, `bomb_peak_allocation_is_bounded_past_several_blocks`, `one_shot_output_capacity_never_exceeds_the_limit`, `legacy_output_capacity_never_exceeds_the_limit`.
+- The results writer creates and never replaces (SPEC section 5.4, "Task ids in result files"; a tooling decision of cleanlz4's own): `oracle::results::write_result_in` opens with `create_new(true)` in one atomic step, and an existing name is an error naming the path, with the file left as it was; `write_result` is one call to it. Held by `results_writer_refuses_an_existing_file_and_keeps_its_bytes`, `results_writer_error_names_the_path`, `write_result_refuses_a_name_that_exists_in_the_results_directory`, `results_writer_writes_pretty_json_with_a_trailing_newline` in `crates/oracle/tests/results.rs`, and the rule `results-writer-never-truncates`.
+- Two corpus checks (SPEC section 5.2, corpus provenance; a tooling decision of cleanlz4's own): `corpus_files_on_disk_match_manifest` is lenient and passes without `testdata/corpora/`, so `cargo test --workspace` runs on any machine; `corpus_files_on_disk_match_manifest_strict` is behind `#[ignore]`, fails when the directory or a corpus directory is absent, and is what a flight's Phase 0 runs. Both call one helper, `verify_corpora`, whose failure paths are held by the five `strict_corpus_check_*` tests in `crates/oracle/tests/manifest.rs`.
+- Zero offset (Block format, Offset; Block format, "Compressed block format": "Note that 0 is an invalid `offset` value. The presence of a 0 `offset` value denotes an invalid (corrupted) block."): a zero offset is `Error::ZeroOffset`. Without the check the match copy never advances and the decoder spins, so the test that holds it fails by assertion and not by hanging: it decodes on a thread and stops waiting for it after `test.hang_seconds`. Held by `offset_zero_in_the_first_match_is_the_zero_offset_error` in `crates/cleanlz4/tests/block.rs`. `test.hang_seconds` (default 10) was measured in 0.2.1's P1-04 and kept.
 
 ## Spec rules implemented
 
@@ -329,3 +332,32 @@ Criterion: change the key only if its spread exceeds 5% and the tripled count's 
 | 1,073,741,824 (default) | 4,796.3 ms | 1,078,001,664 | 4,259,840 |
 
 The key stays at its default. Before R1-02 the excess was 16,777,206 bytes at the default (and the 72 MiB limit peaked at 150,994,934 bytes); now it is 4,259,840 bytes at every limit, which is exactly one 4 MiB block plus 65,536 bytes of history, the stated bound. The earlier table's rows were replaced.
+
+### test.hang_seconds (0.2.1 P1-04)
+
+| Case | Runs | Largest time | Did not return / seconds to fail | Failed by assertion |
+|---|---|---|---|---|
+| healthy, alone | 200 | 4 us | 0 | n/a |
+| healthy, suite running | 14,246 | 36 us | 0 | n/a |
+| mutant at 2 | 1 | n/a | 2 s | yes |
+| mutant at 10 | 1 | n/a | 10 s | yes |
+| mutant at 30 | 1 | n/a | 30 s | yes |
+
+H, the largest healthy time over both steps, is 36 us, far under the 1,000,000 us (a tenth of the limit) of the criterion, no healthy run printed `did not return`, and the mutant at 10 failed by the `did not return` assertion in 10 s (limit 15 s), so `test.hang_seconds` stays at 10. A value of 2 would also have passed every healthy run and saved 8 s per mutant run; 2 is never chosen, because SPEC's default of 10 is the floor.
+
+### Full conformance run, 0.2.1 (0.2.1 P2-01)
+
+`testdata/results/conformance-0.2.1-P2-01.json`: 2349 of 2349 passed, `corpus_sha256` fd6392a28a4b239780f073ad70015c93f589163e4d232a9dd11502c24c93ba05, equal to 0.2.0's run in every category.
+
+| Category | Total | Passed |
+|---|---|---|
+| block | 156 | 156 |
+| frame-independent | 45 | 45 |
+| frame-linked | 53 | 53 |
+| checksums | 301 | 301 |
+| content-size | 401 | 401 |
+| dictionary | 72 | 72 |
+| skippable | 21 | 21 |
+| legacy | 14 | 14 |
+| concatenated | 6 | 6 |
+| synthetic | 1280 | 1280 |
