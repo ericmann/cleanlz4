@@ -1,0 +1,887 @@
+{
+  "version": 1,
+  "flight": "cleanlz4-0-2-1",
+  "plugin": {
+    "version": "0.9.1",
+    "guardHash": "f499a625f596d9cb2ffb25e4d5579a26a92ac20c969bb57f70892813bc6c94b6",
+    "loggerHash": "4619fb5032d9075cf7748d4e8047b8e02b4856adebaa0fb39477a823aa6dbe24",
+    "hooksHash": "23aa42369659ada58179a63d6b0166fea3cf81e8ad0703bf814e5ebf37c2d0f3",
+    "cleanroomHash": "848c1377c630500936a786035325e371afea6faea5c65fbf28782bf349e9e821",
+    "verifierHash": "eca2d3de3773fee79a19e1c672dada9a45c7d4b696d210eaf75bbbe2803bafba"
+  },
+  "repo": {
+    "baseBranch": "main",
+    "base": "f9536fca5e096804377611a101ebb6a3e5342cf0",
+    "head": "04606508b1569c1782f978aec99a9ca71077aa4d",
+    "branch": "build/2026-11-30"
+  },
+  "mode": "clean-room",
+  "enforcement": {
+    "level": "container+proxy",
+    "boundary": {
+      "engine": "docker",
+      "image": "sha256:ec34945905d1ce8704a5f44882a3eeb74a1cc1d31cf41226c8af09692929204f",
+      "network": "none",
+      "mounts": [
+        {
+          "source": "/home/ericmann/.claude/plugins/cache/displacetech/kukulu/0.9.1",
+          "destination": "/home/ericmann/.claude/plugins/cache/displacetech/kukulu/0.9.1",
+          "rw": false
+        },
+        {
+          "source": "/var/lib/docker/volumes/kukulu-65d29f430d1854d8-home/_data",
+          "destination": "/home/kukulu",
+          "rw": true
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4",
+          "rw": true
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4/.claude",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4/.claude",
+          "rw": false
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4/.git/config",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4/.git/config",
+          "rw": false
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4/.git/hooks",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4/.git/hooks",
+          "rw": false
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4/.git/info",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4/.git/info",
+          "rw": false
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4/.kukulu",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4/.kukulu",
+          "rw": false
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4/docs/SPEC.md",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4/docs/SPEC.md",
+          "rw": false
+        },
+        {
+          "source": "/media/ericmann/Data/Projects/cleanlz4/docs/cleanroom.json",
+          "destination": "/media/ericmann/Data/Projects/cleanlz4/docs/cleanroom.json",
+          "rw": false
+        },
+        {
+          "source": "/run/user/1000/kukulu/65d29f430d1854d8",
+          "destination": "/run/kukulu",
+          "rw": false
+        }
+      ]
+    },
+    "egress": {
+      "api.anthropic.com:443": {
+        "allowed": 7,
+        "denied": 0
+      }
+    }
+  },
+  "packages": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "fb310011756d8f3a60fe2229f639168fa16ce110b4122a3257e9bed00330e113",
+      "ecosystem": "cargo",
+      "packages": [
+        "block-buffer@0.10.4",
+        "cc@1.11.1",
+        "cfg-if@1.0.5",
+        "cleanlz4@0.2.1",
+        "cpufeatures@0.2.17",
+        "crypto-common@0.1.7",
+        "digest@0.10.7",
+        "find-msvc-tools@0.1.15",
+        "generic-array@0.14.7",
+        "itoa@1.0.19",
+        "libc@0.2.191",
+        "lz4-sys@1.11.1+lz4-1.10.0",
+        "memchr@2.8.3",
+        "oracle@0.2.1",
+        "proc-macro2@1.0.107",
+        "quote@1.0.47",
+        "serde@1.0.229",
+        "serde_core@1.0.229",
+        "serde_derive@1.0.229",
+        "serde_json@1.0.154",
+        "sha2@0.10.9",
+        "shlex@2.0.1",
+        "syn@3.0.10",
+        "typenum@1.20.1",
+        "unicode-ident@1.0.27",
+        "version_check@0.9.5",
+        "zmij@1.0.23"
+      ],
+      "outsideClaim": true
+    },
+    {
+      "path": "fuzz/Cargo.lock",
+      "sha256": "dc70492b5b02667c70c48f3dc98f12d0b412617379b4db1c9075e52d854434a8",
+      "ecosystem": "cargo",
+      "packages": [
+        "arbitrary@1.5.0",
+        "block-buffer@0.10.4",
+        "cc@1.11.1",
+        "cfg-if@1.0.5",
+        "cleanlz4@0.2.1",
+        "cleanlz4-fuzz@0.0.0",
+        "cpufeatures@0.2.17",
+        "crypto-common@0.1.7",
+        "digest@0.10.7",
+        "find-msvc-tools@0.1.15",
+        "generic-array@0.14.7",
+        "getrandom@0.4.3",
+        "itoa@1.0.19",
+        "jobserver@0.1.35",
+        "libc@0.2.191",
+        "libfuzzer-sys@0.4.13",
+        "lz4-sys@1.11.1+lz4-1.10.0",
+        "memchr@2.8.3",
+        "oracle@0.2.1",
+        "proc-macro2@1.0.107",
+        "quote@1.0.47",
+        "r-efi@6.0.0",
+        "serde@1.0.229",
+        "serde_core@1.0.229",
+        "serde_derive@1.0.229",
+        "serde_json@1.0.154",
+        "sha2@0.10.9",
+        "shlex@2.0.1",
+        "syn@3.0.10",
+        "typenum@1.20.1",
+        "unicode-ident@1.0.27",
+        "version_check@0.9.5",
+        "zmij@1.0.23"
+      ],
+      "outsideClaim": true
+    }
+  ],
+  "genesis": {
+    "seq": 1,
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "at": "2026-11-30T14:38:59.704Z",
+    "kind": "genesis",
+    "stage": "controller",
+    "task": null,
+    "role": "session",
+    "model": null,
+    "session": null,
+    "tool": null,
+    "target": null,
+    "decision": null,
+    "reason": null,
+    "data": {
+      "mode": "clean-room",
+      "policyHash": "de60d7bdf0bb3d3a5ed0f963ebc10015ee418af93c610da7d0db769a7bda3141",
+      "guardHash": "f499a625f596d9cb2ffb25e4d5579a26a92ac20c969bb57f70892813bc6c94b6",
+      "loggerHash": "4619fb5032d9075cf7748d4e8047b8e02b4856adebaa0fb39477a823aa6dbe24",
+      "hooksHash": "23aa42369659ada58179a63d6b0166fea3cf81e8ad0703bf814e5ebf37c2d0f3",
+      "cleanroomHash": "848c1377c630500936a786035325e371afea6faea5c65fbf28782bf349e9e821",
+      "pluginVersion": "0.9.1",
+      "keyFingerprint": "sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75",
+      "baseBranch": "main",
+      "head": "d6c12d4ee1e892e84670cc140596a0ffba88abc8",
+      "roles": {
+        "planner": {
+          "model": "claude-fable-5-2",
+          "runner": "anthropic",
+          "endpoint": "https://api.anthropic.com",
+          "locality": "remote",
+          "identity": {
+            "source": "vendor-asserted"
+          },
+          "family": "claude"
+        },
+        "implementer": {
+          "model": "sonnet",
+          "runner": "anthropic",
+          "endpoint": "https://api.anthropic.com",
+          "locality": "remote",
+          "identity": {
+            "source": "vendor-asserted"
+          },
+          "family": "claude"
+        },
+        "reviewer": {
+          "model": "claude-opus-5-5",
+          "runner": "anthropic",
+          "endpoint": "https://api.anthropic.com",
+          "locality": "remote",
+          "identity": {
+            "source": "vendor-asserted"
+          },
+          "family": "claude"
+        },
+        "summarizer": {
+          "model": "claude-opus-5-5",
+          "runner": "anthropic",
+          "endpoint": "https://api.anthropic.com",
+          "locality": "remote",
+          "identity": {
+            "source": "vendor-asserted"
+          },
+          "family": "claude"
+        }
+      },
+      "distinct": "none",
+      "enforcement": "container+proxy",
+      "boundary": {
+        "engine": "docker",
+        "image": "sha256:ec34945905d1ce8704a5f44882a3eeb74a1cc1d31cf41226c8af09692929204f",
+        "network": "none",
+        "mounts": [
+          {
+            "source": "/home/ericmann/.claude/plugins/cache/displacetech/kukulu/0.9.1",
+            "destination": "/home/ericmann/.claude/plugins/cache/displacetech/kukulu/0.9.1",
+            "rw": false
+          },
+          {
+            "source": "/var/lib/docker/volumes/kukulu-65d29f430d1854d8-home/_data",
+            "destination": "/home/kukulu",
+            "rw": true
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4",
+            "rw": true
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4/.claude",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4/.claude",
+            "rw": false
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4/.git/config",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4/.git/config",
+            "rw": false
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4/.git/hooks",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4/.git/hooks",
+            "rw": false
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4/.git/info",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4/.git/info",
+            "rw": false
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4/.kukulu",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4/.kukulu",
+            "rw": false
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4/docs/SPEC.md",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4/docs/SPEC.md",
+            "rw": false
+          },
+          {
+            "source": "/media/ericmann/Data/Projects/cleanlz4/docs/cleanroom.json",
+            "destination": "/media/ericmann/Data/Projects/cleanlz4/docs/cleanroom.json",
+            "rw": false
+          },
+          {
+            "source": "/run/user/1000/kukulu/65d29f430d1854d8",
+            "destination": "/run/kukulu",
+            "rw": false
+          }
+        ]
+      }
+    },
+    "hash": "5fc0d966747179e2006416ccaed9826812b933c96c86c746123c582b617831e9"
+  },
+  "roles": {
+    "planner": {
+      "model": "claude-fable-5-2",
+      "runner": "anthropic",
+      "endpoint": "https://api.anthropic.com",
+      "locality": "remote",
+      "identity": {
+        "source": "vendor-asserted"
+      },
+      "family": "claude",
+      "reported": [
+        "claude-fable-5-2"
+      ],
+      "usage": {
+        "requests": 44,
+        "input": 88,
+        "output": 148500,
+        "cacheRead": 11115330,
+        "cacheWrite": 394584,
+        "cost": null
+      },
+      "assurance": "egress"
+    },
+    "implementer": {
+      "model": "sonnet",
+      "runner": "anthropic",
+      "endpoint": "https://api.anthropic.com",
+      "locality": "remote",
+      "identity": {
+        "source": "vendor-asserted"
+      },
+      "family": "claude",
+      "reported": [
+        "claude-sonnet-5-5"
+      ],
+      "usage": {
+        "requests": 117,
+        "input": 234,
+        "output": 45969,
+        "cacheRead": 10874329,
+        "cacheWrite": 227674,
+        "cost": null
+      },
+      "assurance": "egress"
+    },
+    "reviewer": {
+      "model": "claude-opus-5-5",
+      "runner": "anthropic",
+      "endpoint": "https://api.anthropic.com",
+      "locality": "remote",
+      "identity": {
+        "source": "vendor-asserted"
+      },
+      "family": "claude",
+      "reported": [
+        "claude-opus-5-5"
+      ],
+      "usage": {
+        "requests": 43,
+        "input": 86,
+        "output": 27686,
+        "cacheRead": 4071205,
+        "cacheWrite": 261134,
+        "cost": null
+      },
+      "assurance": "egress"
+    },
+    "summarizer": {
+      "model": "claude-opus-5-5",
+      "runner": "anthropic",
+      "endpoint": "https://api.anthropic.com",
+      "locality": "remote",
+      "identity": {
+        "source": "vendor-asserted"
+      },
+      "family": "claude",
+      "reported": [],
+      "usage": {
+        "requests": 0,
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "cost": 0
+      },
+      "assurance": "egress"
+    }
+  },
+  "usageRule": "last-stop",
+  "policy": {
+    "path": "docs/cleanroom.json",
+    "hashes": [
+      "de60d7bdf0bb3d3a5ed0f963ebc10015ee418af93c610da7d0db769a7bda3141"
+    ],
+    "current": "de60d7bdf0bb3d3a5ed0f963ebc10015ee418af93c610da7d0db769a7bda3141"
+  },
+  "chain": {
+    "entries": 411,
+    "first": "5fc0d966747179e2006416ccaed9826812b933c96c86c746123c582b617831e9",
+    "tip": "af0064f15bbc6facd203c528895ca0e32ca7dcd293b747d8dd21f0b19c4b0bd8"
+  },
+  "checkpoints": [
+    {
+      "seq": 113,
+      "event": "run-start",
+      "git": "f9536fca5e096804377611a101ebb6a3e5342cf0",
+      "signature": "BtCx6fcbcTkwMPfE70ueg/l+Q3vB1INGDzQFgrmf4+ilqlNyFRFEj/ftxKL7ib8SHwdSNpMZrDTQRAO0BNJnDg==",
+      "ok": true
+    },
+    {
+      "seq": 120,
+      "event": "kukulu_task_done",
+      "git": "0954bc6604b7531d2c20e8bd4a6fbd2b9a658360",
+      "signature": "+AXHGyI8nz+lmX8YGFdkr3YzMs4mw73aM6X+/MukkV5+nYwNWqZfTmn2ctqlm5+mAbWIDt0wa2/EUskG9yGzCA==",
+      "ok": true
+    },
+    {
+      "seq": 128,
+      "event": "kukulu_task_done",
+      "git": "1e8f2273513e9495dc0325a2da4808b5abdb719a",
+      "signature": "kqiGnEJI/oPNA+ay6rJ0WPZvjGd0X1hofUHesCKZ1aLAelFWPrpGOYxqsRFmpj4Z0pZIoulbpjkvz8o2QXq2CQ==",
+      "ok": true
+    },
+    {
+      "seq": 142,
+      "event": "kukulu_task_done",
+      "git": "99350b67b009bd797fd0f2566b9bc484ea13c4b2",
+      "signature": "o7dyy2JQcARaB8IAVHRSRG7f5yHgwJHUgSHF0XL+IEBlkxkgi5Zjr5QZOqs2Jk0/qbmqIEnQ7tgRp9Lq6yO3CQ==",
+      "ok": true
+    },
+    {
+      "seq": 148,
+      "event": "kukulu_task_done",
+      "git": "8a4b646a684e211055cac2675c046fd136cc23de",
+      "signature": "PQRLrrE/11JBdzqw2VTjOpzZ3OxroxOYihPBuvjIRdxC+L3+z9XV0RHJmRwhMDL1XoMRuI8JR6g8yBfIG9BvCg==",
+      "ok": true
+    },
+    {
+      "seq": 164,
+      "event": "kukulu_task_done",
+      "git": "1ec6ee9a27b2b04c198dc05f356c434934130194",
+      "signature": "h1fvnGEHX5pKSlyjQrxnE0mp38vgsOmiQDEs+fUzU6kQyzX+bZl5toYNNIsnGqg5emqYw5zIwBJriyxJtQfQCw==",
+      "ok": true
+    },
+    {
+      "seq": 175,
+      "event": "kukulu_task_done",
+      "git": "dad49a7f158f1ef8f521dea3fe4ab918d70d66f0",
+      "signature": "hA3traN9RnBcf8/QWwv54UCs0Kj8aQCu33cCTPlj3Oj2XcfsXO+ovhxZZFseT8tX//VtR5kfl2WRXF19X8KICg==",
+      "ok": true
+    },
+    {
+      "seq": 189,
+      "event": "kukulu_task_done",
+      "git": "50feef4127188bd708543d60cebe9476b87034b2",
+      "signature": "w7Tt3enOONtJW3wftLQaU540pyUcd/kEDvcTR3F5jSpKjjfi5wIk3+T4uGYSIOerR6w9pfzMkivN2WCLLA9tBA==",
+      "ok": true
+    },
+    {
+      "seq": 202,
+      "event": "kukulu_task_done",
+      "git": "7ead347e0bbcdc757a7696ac719ab4aa00c14109",
+      "signature": "SmT4b2V8dHH9iz2dmVp7XmvncN57O0pBB8aJQQtoVExGTob9nTmzTzFqyd/nf0YqDY+7TPUey6JMe8rqoa1CCg==",
+      "ok": true
+    },
+    {
+      "seq": 211,
+      "event": "kukulu_task_done",
+      "git": "979cd21eebbeec4f46aecc6dd75c96cb8a20e7c9",
+      "signature": "AdlKGyX3Rtez480Vgo0rAQPt3Q7Mrlq88G5vZfnZDmrszsfggLPGh3pz+U7gVSuuI9geR8oNVwGcoX/WSgBvAA==",
+      "ok": true
+    },
+    {
+      "seq": 216,
+      "event": "kukulu_task_done",
+      "git": "16b7fc15c2b24343cca242067004eb442d9955e0",
+      "signature": "NyH8wb68qYKRsq5DFq6EFckuCPVWnmO0dJ1sPDUZGBtUA94u38wBS08NRu+Xk6CaDxf7tc8cAwDD0a6ycPw/BA==",
+      "ok": true
+    },
+    {
+      "seq": 224,
+      "event": "kukulu_task_done",
+      "git": "0594677f60b1c72da6fc11fad602b8f1bb71377e",
+      "signature": "neAnPK/GSDOzSSfYqjXaYdFjxor/GWBRRas5cYTkF4GvQ496d12hUu2QRKeGoVVVCjaVjuKsuBdqg90nsC3dBw==",
+      "ok": true
+    },
+    {
+      "seq": 231,
+      "event": "kukulu_task_done",
+      "git": "c8fc7bfcc161fe2555606bf6de4c3ccafc7382dd",
+      "signature": "Ia35CcedKISo3JsSQiM84pXmUgqGt5S3gVRBSS2mPLjVYi05Q18NgF61yVx5+rD8XRFZEH1R5hN/JpT9SeEgBQ==",
+      "ok": true
+    },
+    {
+      "seq": 237,
+      "event": "kukulu_task_done",
+      "git": "b03ba9c7a5e054aa3d0095dcf80cba98e34c015a",
+      "signature": "DSTZE3y0V2SBn+25Z64COtg31yVxXWDbGHWLxxIhWnNfevsG0hGQn/bm7CW6G+9UJUJJCTJdhuxFr1TYODpOBw==",
+      "ok": true
+    },
+    {
+      "seq": 242,
+      "event": "kukulu_task_done",
+      "git": "0046b8d785173e8333e621d93451637746f3a3bc",
+      "signature": "93Fz9fNQ+DOr083+6nw3D2Qg2DZpJ3KZLeI12Lc1U1gViNEQHM/Kbs5yFkiyL2SMPgbTUHC9lvmXUJfnBp+wCg==",
+      "ok": true
+    },
+    {
+      "seq": 250,
+      "event": "kukulu_task_done",
+      "git": "f9c6ccbffd56aabf1f59c5ac9c9f3b55ae5aeb40",
+      "signature": "0GzgJefzAqmMtK2jo+MZt/xJqrczM1ghh2yaaNvG0O6mNAsnd8tqRLFY2n4XD/j5YVjg+wyE/gHloZ0MFWVMDw==",
+      "ok": true
+    },
+    {
+      "seq": 267,
+      "event": "kukulu_task_done",
+      "git": "27bd4d75eaabf005cebcd839e9cc50d78d044012",
+      "signature": "h2BDlT9+9Zg5t2vqG+xkV+uLeALSt8gtPJSz3VNnY+yI4SysNxLRa6aio0LCl27kOjH9Ahh74l0ZSvzT2fuqAA==",
+      "ok": true
+    },
+    {
+      "seq": 273,
+      "event": "kukulu_task_done",
+      "git": "fd7c8ae901a2a1ff73f91cabe04a35b13b05879a",
+      "signature": "wvjxTmrtwsYSGIXTr+Ll2Xs3mPH1dMHYhIu6hicKk3dzKwo0xwPwOoiAPnx5nyqgfVpYjZD+L1vOpKy/640xAA==",
+      "ok": true
+    },
+    {
+      "seq": 279,
+      "event": "kukulu_run_finish",
+      "git": "e799bb6d75a49becf15dc65cae8f58ef026c5642",
+      "signature": "oLcUaeXf9y4ecLpEVrQUvItUxy/5thbmIJKHwsV2ICysjOpe+LZiM6T+lnZkCVlLqE31UZMCJgL0F9/o5JKmDQ==",
+      "ok": true
+    },
+    {
+      "seq": 327,
+      "event": "kukulu_review_submit",
+      "git": "3565921d45d5415fe15e6ce0f30033ce6f99a96f",
+      "signature": "np3/3WyT3EFkRPhLjAfCR8iy+zgDpIFodRT/mliguhYPxqApio5JdRDvgByQAqHmqIOVvQUlCJhHfrGOxubsBg==",
+      "ok": true
+    },
+    {
+      "seq": 338,
+      "event": "run-start",
+      "git": "b801a392555538afee15359e5ad8bc38795f6b32",
+      "signature": "Y8dpbeIFUkF7DgF2IoLZKUOngSCx2+vvvuSHl9uLeFHz83hzyLiKS1wMUibXLsYPJk2SL597BhEAuLTM3vqSDw==",
+      "ok": true
+    },
+    {
+      "seq": 353,
+      "event": "kukulu_task_done",
+      "git": "0b45afa527232865908849aa48034f434a6230ea",
+      "signature": "2mnncRHLqDp1eClycWk87FcdF2P5QuUxztAR/Ruab6orlyRrnrL+eOXD2pbGGOhFR8IP/sCwjO60/gsL+QbxCg==",
+      "ok": true
+    },
+    {
+      "seq": 359,
+      "event": "kukulu_run_finish",
+      "git": "a9320b8f5466fef8c3198a02fec64d9462fbef5c",
+      "signature": "BVyad5khqhAI+/nIMMdW+SZUccTLkT/izXKCBCwJdehiOuQGE0a8l3rV4+VCvBrERer7W8XSN5IQemC9rQvWDw==",
+      "ok": true
+    },
+    {
+      "seq": 385,
+      "event": "kukulu_review_submit",
+      "git": "6f0ad3595a500c38692a1f11871399a222f311a4",
+      "signature": "GEjnMgQBkjzhYR2XsPj5afNEFaWeGhQ9ZPqNj5m/e4eAlpZt7JlsBUkSDFNXE5KqsvK15euDDKL7XS6b24JmCw==",
+      "ok": true
+    },
+    {
+      "seq": 404,
+      "event": "kukulu_summary_commit",
+      "git": "3417d7cbeb3749a753735dffc657449d1745446d",
+      "signature": "vEOmT6C0QpzbHNTZM5SwjvlO5gEc5+NBZYsUAnv/QDemM34vsV+pRlXTzpH8TX40ha0BNXoQ8CB2FyxAa+YgBA==",
+      "ok": true
+    },
+    {
+      "seq": 408,
+      "event": "kukulu_similarity",
+      "git": "1ad5ca8d7bd24726b8a0ec726d16f95de6536ddf",
+      "signature": "G5f7Bw6gPr1YK5wZ1l8bl1INvTUe1qL8HbJYHQ3ZvZm3ehpmhPW2JJbw5qvZihXTds2IyP7W5Er8v/F/AE2PBA==",
+      "ok": true
+    }
+  ],
+  "denials": {
+    "total": 0,
+    "byReason": {},
+    "verdicts": {
+      "prior-art attempt": 0,
+      "false positive": 0,
+      "offline test": 0,
+      "unclassified": 0
+    }
+  },
+  "calls": {
+    "total": 315,
+    "byTool": {
+      "ToolSearch": 1,
+      "mcp__plugin_kukulu_kukulu__kukulu_agents_sync": 1,
+      "mcp__plugin_kukulu_kukulu__kukulu_next": 6,
+      "Agent": 6,
+      "mcp__plugin_kukulu_kukulu__kukulu_status": 4,
+      "Bash": 133,
+      "Read": 47,
+      "Write": 6,
+      "mcp__plugin_kukulu_kukulu__kukulu_plan_commit": 4,
+      "Edit": 34,
+      "mcp__plugin_kukulu_kukulu__kukulu_feedback_log": 1,
+      "mcp__plugin_kukulu_kukulu__kukulu_run_start": 2,
+      "mcp__plugin_kukulu_kukulu__kukulu_task_next": 20,
+      "mcp__plugin_kukulu_kukulu__kukulu_verify": 15,
+      "mcp__plugin_kukulu_kukulu__kukulu_task_done": 18,
+      "mcp__plugin_kukulu_kukulu__kukulu_run_finish": 2,
+      "mcp__plugin_kukulu_kukulu__kukulu_mutate": 11,
+      "mcp__plugin_kukulu_kukulu__kukulu_review_submit": 2,
+      "mcp__plugin_kukulu_kukulu__kukulu_summary_commit": 1,
+      "mcp__plugin_kukulu_kukulu__kukulu_similarity": 1
+    },
+    "byStage": {
+      "(none)": 14,
+      "plan": 91,
+      "implement": 128,
+      "review": 53,
+      "fix": 18,
+      "summarize": 11
+    },
+    "readCapable": 180
+  },
+  "human": {
+    "instructions": 0,
+    "interventions": 0,
+    "verdicts": 0
+  },
+  "selfTest": {
+    "ok": true,
+    "cases": 707,
+    "at": "2026-11-30T15:48:55.667Z"
+  },
+  "coverage": {
+    "gaps": [
+      {
+        "kind": "untrailed-commit",
+        "sha": "fd7c8ae901a2a1ff73f91cabe04a35b13b05879a",
+        "subject": "P3-03: Phase 3 end: push and record the manual check"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "27bd4d75eaabf005cebcd839e9cc50d78d044012",
+        "subject": "P3-02: Refresh EVIDENCE.md and README.md"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "f9c6ccbffd56aabf1f59c5ac9c9f3b55ae5aeb40",
+        "subject": "P3-01: The CHANGELOG entry for 0.2.1 and the crate versions"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "0046b8d785173e8333e621d93451637746f3a3bc",
+        "subject": "P2-04: Phase 2 end: push and record the manual check"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "b03ba9c7a5e054aa3d0095dcf80cba98e34c015a",
+        "subject": "P2-03: The fuzz smoke run"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "c8fc7bfcc161fe2555606bf6de4c3ccafc7382dd",
+        "subject": "P2-02: The full malformed run"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "0594677f60b1c72da6fc11fad602b8f1bb71377e",
+        "subject": "P2-01: The full conformance run"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "16b7fc15c2b24343cca242067004eb442d9955e0",
+        "subject": "P1-06: Phase 1 end: push and record the manual check"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "979cd21eebbeec4f46aecc6dd75c96cb8a20e7c9",
+        "subject": "P1-05: Docs agree with the code: the xxh32 row and the archived bundle path"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "7ead347e0bbcdc757a7696ac719ab4aa00c14109",
+        "subject": "P1-04: Measure test.hang_seconds and decide"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "50feef4127188bd708543d60cebe9476b87034b2",
+        "subject": "P1-03: Kill the zero-offset mutant by assertion"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "dad49a7f158f1ef8f521dea3fe4ab918d70d66f0",
+        "subject": "P1-02: A strict corpus-manifest check"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "1ec6ee9a27b2b04c198dc05f356c434934130194",
+        "subject": "P1-01: The results writer never overwrites"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "8a4b646a684e211055cac2675c046fd136cc23de",
+        "subject": "P0-04: Phase 0 end: push and record the manual check"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "99350b67b009bd797fd0f2566b9bc484ea13c4b2",
+        "subject": "P0-03: Regenerate the corpus, record the baseline conformance run and lock down"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "1e8f2273513e9495dc0325a2da4808b5abdb719a",
+        "subject": "P0-02: Confirm make check and the offline fuzz build"
+      },
+      {
+        "kind": "untrailed-commit",
+        "sha": "0954bc6604b7531d2c20e8bd4a6fbd2b9a658360",
+        "subject": "P0-01: Confirm the corpora, the tool versions and the 0.2.0 decoder"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "fd7c8ae901a2a1ff73f91cabe04a35b13b05879a"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "27bd4d75eaabf005cebcd839e9cc50d78d044012"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "f9c6ccbffd56aabf1f59c5ac9c9f3b55ae5aeb40"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "0046b8d785173e8333e621d93451637746f3a3bc"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "b03ba9c7a5e054aa3d0095dcf80cba98e34c015a"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "c8fc7bfcc161fe2555606bf6de4c3ccafc7382dd"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "0594677f60b1c72da6fc11fad602b8f1bb71377e"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "16b7fc15c2b24343cca242067004eb442d9955e0"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "979cd21eebbeec4f46aecc6dd75c96cb8a20e7c9"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "7ead347e0bbcdc757a7696ac719ab4aa00c14109"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "50feef4127188bd708543d60cebe9476b87034b2"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "dad49a7f158f1ef8f521dea3fe4ab918d70d66f0"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "1ec6ee9a27b2b04c198dc05f356c434934130194"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "8a4b646a684e211055cac2675c046fd136cc23de"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "99350b67b009bd797fd0f2566b9bc484ea13c4b2"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "1e8f2273513e9495dc0325a2da4808b5abdb719a"
+      },
+      {
+        "kind": "unsigned-commit",
+        "sha": "0954bc6604b7531d2c20e8bd4a6fbd2b9a658360"
+      }
+    ],
+    "knownLimits": [
+      "Hooks load at session start, so a session that writes the policy is not covered until the next one; the gate's liveness check catches a session with no hooks at all.",
+      "What a model learned in training is outside every boundary; the similarity score, not the log, measures it.",
+      "Packages named in a lockfile are outside the claim; deny.packages and the gate keep named prior-art packages out of the lockfiles and the cache, and the manifest lists what the lockfiles name.",
+      "Inside the boundary docs/kukulu.json stays writable, because the planner writes it; only the guard protects it after the plan exists.",
+      "The proxy sees host and port, not paths or content inside TLS; whatever an allowed host serves is reachable."
+    ],
+    "idleGapHours": 3,
+    "unsignedTrailed": 1
+  },
+  "similarity": {
+    "sha256": "c8cb4c36bb2c04247ab1c4c9ac9ce80191b86627b9d136fb60aa40beb090df57"
+  },
+  "files": [
+    {
+      "path": "log.jsonl",
+      "sha256": "1df3f1fdd0d0284ef89d0da13d653f4321e289591179b9e41e6bf63fd49811f5",
+      "bytes": 310963
+    },
+    {
+      "path": "policy.json",
+      "sha256": "de60d7bdf0bb3d3a5ed0f963ebc10015ee418af93c610da7d0db769a7bda3141",
+      "bytes": 3451
+    },
+    {
+      "path": "similarity.json",
+      "sha256": "c8cb4c36bb2c04247ab1c4c9ac9ce80191b86627b9d136fb60aa40beb090df57",
+      "bytes": 58798
+    },
+    {
+      "path": "SUMMARY.md",
+      "sha256": "2e067acf78768733e4d55d4c9b36e15243bb1fe1d5f6825679bf4f1a8dacb7a1",
+      "bytes": 14810
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "4862e455c121a799458a1f845bdab8f463e41bdd78b4aad20cc67d114a9657d1",
+      "bytes": 5349
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "2ba3233ba70bc5e7d64d73dd525f52cf084168411d4e15180a472abc65ea82e8",
+      "bytes": 11437
+    },
+    {
+      "path": "kukulu.json",
+      "sha256": "f337fc38595b36092fbbe8b9cf4b49b045a3ebd46a21c1c00c78f368dbdcb705",
+      "bytes": 28086
+    },
+    {
+      "path": "state.json",
+      "sha256": "2faee79a012cddeace741bb7945686fdbca365c99b7fe10378497e6bc74c371e",
+      "bytes": 3305
+    },
+    {
+      "path": "commits.txt",
+      "sha256": "71b409a357b6a7ac7bba88e0d194f55d9e44cba435098ffedbe41be988f77dce",
+      "bytes": 4271
+    },
+    {
+      "path": "evidence/testdata/results/conformance-0.2.1-P0-03.json",
+      "sha256": "eb919da0b4bc2a79b8511e29bddccc190cc95075ee50fdbc68b0d2fcd3a226dc",
+      "bytes": 847
+    },
+    {
+      "path": "evidence/testdata/results/conformance-0.2.1-P2-01.json",
+      "sha256": "f5deb2753378e32d35f8d3329048cebaad528ee62e42e46cb717134cf21de7a4",
+      "bytes": 847
+    },
+    {
+      "path": "evidence/testdata/results/malformed-0.2.1-P1-01.json",
+      "sha256": "28c3b8dd4932e5ccf74bdb8b8ee39caa4004e480712a776f47ae819b7a88a571",
+      "bytes": 92
+    },
+    {
+      "path": "evidence/testdata/results/malformed-0.2.1-P2-02.json",
+      "sha256": "dffdf4815c7b09935bac5042de0400f945c1899a863a08c2474f12e59df8dd38",
+      "bytes": 92
+    },
+    {
+      "path": "publisher.pub",
+      "sha256": "59fd7321091a558b5b7ef9570377c04e43ff0a834e2643417f91247138dd752c",
+      "bytes": 113
+    }
+  ],
+  "signer": {
+    "fingerprint": "sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75",
+    "publicKey": "publisher.pub"
+  },
+  "at": "2026-11-30T15:48:55.670Z"
+}

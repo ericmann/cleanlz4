@@ -54,34 +54,60 @@ See `CHANGELOG.md` for the entry and `docs/EVIDENCE.md` for the result files.
 
 ## Attestation
 
-The 0.2.0 flight's clean-room attestation bundle is published in
-`attestation/cleanlz4-0-2-0/`, with a `SHA256SUMS` and a `VERIFY.txt`, and as a
-tarball on the v0.2.0 release. It was signed by the key with this fingerprint:
+The clean-room attestation bundles of the 0.2.1 and 0.2.0 flights are published
+in `attestation/cleanlz4-0-2-1/` and `attestation/cleanlz4-0-2-0/`, each with a
+`SHA256SUMS` and a `VERIFY.txt`, and each as a tarball on its release. Both were
+signed by the key with this fingerprint:
 
 ```text
 sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75
 ```
 
-The same fingerprint is published on <https://kukulu.tech>. To verify the
+The same fingerprint is published on <https://kukulu.tech>. To verify the 0.2.1
 bundle offline (needs Node 22 or later, nothing else):
+
+```text
+git clone --depth 1 https://github.com/ericmann/cleanlz4 && node cleanlz4/attestation/cleanlz4-0-2-1/verify.mjs cleanlz4/attestation/cleanlz4-0-2-1 --key sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75 --require-enforcement container+proxy
+```
+
+The last line it prints is `verify-attestation: PASS`, and it exits 0.
+
+What the 0.2.1 bundle covers, and its limits:
+
+- The 0.2.1 flight ran at `container+proxy`: the harness had no network of its
+  own, and model traffic left through an allowlisting proxy that logged every
+  connection. The log has 7 connections, all to `api.anthropic.com:443`, and
+  none refused.
+- 0.2.1 is a patch flight. The decoder was built in 0.1.0 and 0.2.0, which ran
+  with the guard as a tripwire (`hook`), so `--require-enforcement
+  container+proxy` fails on those two bundles, as it should.
+- No tool call was denied, so the bundle carries no verdicts.
+- The verifier prints a coverage note for each of the 17 commits made inside
+  the container. They are unsigned and carry no trailer; the signed checkpoints
+  vouch for them.
+- The package cache was filled over the network before the flight began,
+  outside the proxy and outside the signed log.
+- The test oracle links the original library through a crate that bundles its
+  source, so that source was present inside the container. The policy denies
+  agents any read of it, and no read appears in the log.
+
+To verify the 0.2.0 bundle:
 
 ```text
 git clone --depth 1 https://github.com/ericmann/cleanlz4 && node cleanlz4/attestation/cleanlz4-0-2-0/verify.mjs cleanlz4/attestation/cleanlz4-0-2-0 --key sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75
 ```
 
-The last line it prints is `verify-attestation: PASS`, and it exits 0.
-
 Every flight's bundle is archived with the flight at
 `docs/flights/<slug>/attestation/`: `docs/flights/cleanlz4/attestation/` for
 0.1.0 and `docs/flights/cleanlz4-0-2-0/attestation/` for 0.2.0.
-`attestation/cleanlz4-0-2-0/` is a published copy of the 0.2.0 bundle. From a
-checkout, this verifies the archived 0.2.0 bundle:
+The directories under `attestation/` are published copies. From a checkout,
+this verifies the archived 0.2.0 bundle:
 
 ```text
 node docs/flights/cleanlz4-0-2-0/attestation/verify.mjs docs/flights/cleanlz4-0-2-0/attestation --key sha256:29eb2de703efe67ab50bf992d6c66c1e75d824010c727b1a76b0b336a5ed9f75
 ```
 
-The 0.2.1 flight's bundle is written by the summarize stage and archived at
+The 0.2.1 flight's bundle is archived at
 `docs/flights/cleanlz4-0-2-1/attestation/`.
 
 
